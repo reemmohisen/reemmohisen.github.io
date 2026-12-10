@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing Skills — Grades 1 to 6</title>
+<style>
+:root{
+  --bg:#fdf8f1; --card:#fff; --ink:#23201c; --muted:#8a8178;
+  --line:#ece2d6; --accent:#e8743b; --accent-soft:#fdeee6;
+  --blue:#2f6fa8; --blue-soft:#e8f1f8; --green:#3f8f5f;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);padding-bottom:92px;line-height:1.5;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+header{background:linear-gradient(160deg,#e8743b,#d2552a);color:#fff;padding:22px 0 16px;border-radius:0 0 26px 26px}
+header h1{margin:0 0 4px;font-size:1.3rem;letter-spacing:-.01em}
+header p{margin:0;font-size:.88rem;opacity:.93}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px}
+.levels{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:12px 14px 4px;margin:0 -14px}
+.levels::-webkit-scrollbar{display:none}
+.lv{flex:0 0 auto;scroll-snap-align:center;min-width:132px;background:rgba(255,255,255,.18);
+ border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:14px;padding:8px 12px;cursor:pointer;text-align:left}
+.lv b{display:block;font-size:.72rem;opacity:.9;font-weight:600}
+.lv span{display:block;font-size:.9rem;font-weight:700;line-height:1.25;margin-top:2px}
+.lv small{display:block;font-size:.68rem;opacity:.85;margin-top:3px}
+.lv.sel{background:#fff;color:#c24d23;border-color:#fff}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:16px 0;
+ box-shadow:0 2px 10px rgba(35,32,28,.04)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;
+ padding:10px 14px;font-size:.88rem;font-weight:600;cursor:pointer;min-height:44px;
+ display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn:active{transform:scale(.97)}
+.btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.blue{background:var(--blue-soft);border-color:#cfe2f0;color:var(--blue)}
+label.speed{font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:8px;width:100%;margin-top:8px}
+input[type=range]{flex:1;accent-color:var(--accent)}
+input[type=search]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);font-size:1rem;background:#fff;color:var(--ink)}
+h2.cat{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:1.02rem;margin:24px 0 8px;padding:0 4px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 12px 12px 14px;
+ margin:8px 0;display:flex;gap:10px;align-items:flex-start}
+.item.done{background:#f4faf5;border-color:#cfe6d6}
+.num{flex:0 0 30px;height:28px;border-radius:8px;background:var(--accent-soft);color:var(--accent);
+ font-size:.72rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:3px}
+.txt{flex:1;min-width:0}
+.en{font-size:1.06rem;font-weight:600;letter-spacing:-.005em}
+.ar{font-size:.98rem;color:var(--muted);margin-top:3px;direction:rtl;text-align:right;
+ font-family:"Geeza Pro","Noto Naskh Arabic",Tahoma,serif}
+.hide-ar .ar{display:none}
+.acts{display:flex;flex-direction:column;gap:6px}
+.icon{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;
+ display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.icon.speak{background:var(--accent);border-color:var(--accent)}
+.icon.speak svg{fill:#fff}
+.icon.tick svg{fill:#c9c1b8}
+.item.done .icon.tick svg{fill:var(--green)}
+.item.speaking{box-shadow:0 0 0 3px var(--accent-soft);border-color:var(--accent)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);
+ padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center}
+.bar .btn{flex:1;justify-content:center;max-width:200px}
+.note{font-size:.82rem;color:var(--muted);padding:6px 4px 0}
+.prog{height:8px;background:#f0e7da;border-radius:99px;overflow:hidden;margin:10px 0 2px}
+.prog i{display:block;height:100%;background:var(--green);width:0}
+.count{font-size:.8rem;color:var(--muted);text-align:center;margin-top:10px}
+footer{padding:16px 6px 10px;font-size:.8rem;color:var(--muted);text-align:center}
+pre#diag{display:none;white-space:pre-wrap;font-size:.8rem;background:#f6f1e9;border:1px solid var(--line);
+ border-radius:12px;padding:10px;margin:8px 0 0;color:#4a443d}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Writing Skills, Grades 1&ndash;6</h1>
+    <p>6 grades &times; 100 lessons &amp; examples &middot; tap &#9654; to hear</p>
+  </div>
+  <div class="wrap"><div class="levels" id="levels"></div></div>
+</header>
+
+<div class="wrap">
+  <div class="panel">
+    <div style="font-weight:700;font-size:1.05rem" id="lvTitle"></div>
+    <div class="note" style="padding:2px 0 0" id="lvSub"></div>
+    <div class="prog"><i id="progBar"></i></div>
+    <div class="note" style="padding:2px 0 0" id="progTxt"></div>
+  </div>
+
+  <div class="panel">
+    <input type="search" id="q" placeholder="Search a sentence or a word..." aria-label="Search">
+    <div class="row" style="margin-top:10px">
+      <button class="btn on" id="arBtn">&#127462; Arabic: on</button>
+      <button class="btn blue" id="playAll">&#9654; Play grade</button>
+      <button class="btn" id="stopBtn">&#9632; Stop</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <select id="voiceSel" class="btn" style="flex:1;min-width:150px"></select>
+      <button class="btn blue" id="testBtn">&#128266; Test sound</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn on" id="kidBtn">&#129490; Kid voice: on</button>
+      <button class="btn on" id="usOnly">&#127482;&#127480; US voices only: on</button>
+    </div>
+    <label class="speed">Speed <input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="0.85"><span id="rateVal">0.85&times;</span></label>
+    <label class="speed">Voice age <input type="range" id="pitch" min="1" max="2" step="0.05" value="1.65"><span id="pitchVal">kid</span></label>
+    <div class="note" id="status">American pronunciation. Tap &#128266; Test sound first.</div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn" id="diagBtn">&#128269; Sound check</button>
+      <a class="btn blue" id="openOut" href="https://reemmohisen.github.io/apps/writing-skills/"\1 rel="noopener">&#8599; Open in browser</a>
+    </div>
+    <pre id="diag"></pre>
+  </div>
+
+  <div id="list"></div>
+  <div class="count" id="count"></div>
+  <footer>Tap the circle to mark a sentence learned. Marks stay on this device. Works offline.</footer>
+</div>
+
+<div class="bar">
+  <button class="btn blue" id="prevLv">&#8592; Grade</button>
+  <button class="btn on" id="playView">&#9654; Play what I see</button>
+  <button class="btn blue" id="nextLv">Grade &#8594;</button>
+</div>
+
+<script>
+const LEVELS=[{"title":"My First Writing","subtitle":"Grade 1 — letters, words, sentences, labels, little stories","cats":[["Getting ready to write","&#9999;",[["Hold your pencil correctly.","امسك قلمك بشكل صحيح."],["Sit up straight at your desk.","اجلس مستقيماً على طاولتك."],["Write on the line.","اكتب على السطر."],["Tall letters touch the top line.","الحروف الطويلة تلمس السطر الأعلى."],["Small letters sit in the middle.","الحروف الصغيرة تجلس في الوسط."],["Some letters go below the line.","بعض الحروف تنزل تحت السطر."],["Write your name at the top.","اكتب اسمك في الأعلى."],["Write the date next to it.","اكتب التاريخ بجانبه."],["Take your time and go slowly.","خذ وقتك وامشِ ببطء."],["Neat writing is easy to read.","الخط المرتب سهل القراءة."]]],["Words to sentences","&#128221;",[["Say your idea out loud first.","قل فكرتك بصوت عالٍ أولاً."],["Then write the words you said.","ثم اكتب الكلمات التي قلتها."],["Leave a finger space between words.","اترك مسافة إصبع بين الكلمات."],["Start with a capital letter.","ابدأ بحرف كبير."],["End with a period.","انتهِ بنقطة."],["My sentence: I have a red ball.","جملتي: لديّ كرة حمراء."],["Read your sentence back to yourself.","أعد قراءة جملتك لنفسك."],["Did you write all the words?","هل كتبت كل الكلمات؟"],["Fix anything that is missing.","أصلح أي شيء ناقص."],["Now write one more sentence.","الآن اكتب جملة أخرى."]]],["Spelling as I write","&#128269;",[["Stretch the word out slowly.","امدد الكلمة ببطء."],["Listen for the first sound.","استمع للصوت الأول."],["Write the sounds you hear.","اكتب الأصوات التي تسمعها."],["Check the word wall for help.","انظر إلى حائط الكلمات للمساعدة."],["Sight words must be spelled right.","الكلمات البصرية يجب أن تُكتب صحيحة."],["Look, cover, write, check.","انظر، غطِّ، اكتب، تحقق."],["Circle the word you are unsure about.","ضع دائرة حول الكلمة التي لست متأكداً منها."],["Ask the teacher after you try.","اسأل الأستاذ بعد أن تحاول."],["Keep writing, do not stop.","تابع الكتابة، لا تتوقف."],["Spelling gets better with practice.","الهجاء يتحسن بالتدريب."]]],["Labels & lists","&#128203;",[["Draw a picture, then label it.","ارسم صورة، ثم ضع عليها أسماء."],["Write the name of each part.","اكتب اسم كل جزء."],["This is the sun. This is a tree.","هذه الشمس. هذه شجرة."],["A list puts one word on each line.","القائمة تضع كلمة واحدة في كل سطر."],["Make a shopping list.","اصنع قائمة مشتريات."],["Bread, milk, eggs, apples.","خبز، حليب، بيض، تفاح."],["Write a list of your friends.","اكتب قائمة بأصدقائك."],["Number your list: one, two, three.","رقّم قائمتك: واحد، اثنان، ثلاثة."],["A title tells what the list is.","العنوان يخبر ما هي القائمة."],["Lists help us remember.","القوائم تساعدنا لنتذكر."]]],["Telling about me","&#128100;",[["My name is Omar.","اسمي عمر."],["I am six years old.","عمري ست سنوات."],["I live with my family.","أسكن مع عائلتي."],["I like to play football.","أحب أن ألعب كرة القدم."],["My favorite color is green.","لوني المفضل هو الأخضر."],["I have one brother.","لديّ أخ واحد."],["My best friend is Ali.","أفضل صديق لي علي."],["I love my school.","أحب مدرستي."],["I want to be a doctor.","أريد أن أصبح طبيباً."],["That is all about me.","هذا كل شيء عني."]]],["Describing","&#127912;",[["Tell what it looks like.","قل كيف يبدو."],["The flower is small and yellow.","الزهرة صغيرة وصفراء."],["Tell how it feels.","قل كيف ملمسه."],["The cat is soft and warm.","القط ناعم ودافئ."],["Tell how it sounds.","قل كيف صوته."],["The bird sings loudly.","الطائر يغني بصوت عالٍ."],["Use two describing words.","استخدم كلمتين واصفتين."],["Describe your bedroom.","صف غرفة نومك."],["Describe your favorite food.","صف طعامك المفضل."],["Good describing helps the reader see.","الوصف الجيد يساعد القارئ ليرى."]]],["A little story","&#128214;",[["A story tells what happened.","القصة تحكي ما حدث."],["Think of one thing that happened.","فكر بشيء واحد حدث."],["Who was there?","من كان هناك؟"],["Where did it happen?","أين حدث؟"],["Write what happened first.","اكتب ما حدث أولاً."],["Then write what happened next.","ثم اكتب ما حدث بعد ذلك."],["Then write how it ended.","ثم اكتب كيف انتهى."],["Use the word then to connect.","استخدم كلمة then للربط."],["Draw a picture for your story.","ارسم صورة لقصتك."],["Read your story to the class.","اقرأ قصتك على الصف."]]],["My feelings","&#128522;",[["I felt happy because I won.","شعرت بالسعادة لأني فزت."],["I felt sad when she left.","شعرت بالحزن عندما رحلت."],["I was scared of the dark.","كنت خائفاً من الظلام."],["I was excited about my birthday.","كنت متحمساً لعيد ميلادي."],["Use because to tell why.","استخدم because لتقول لماذا."],["Writing about feelings is important.","الكتابة عن المشاعر مهمة."],["How did you feel today?","كيف شعرت اليوم؟"],["Write one sentence about it.","اكتب جملة واحدة عنه."],["Everyone has different feelings.","كل شخص لديه مشاعر مختلفة."],["It is okay to feel anything.","لا بأس أن تشعر بأي شيء."]]],["A note or card","&#128233;",[["Start with Dear and the name.","ابدأ بـ Dear والاسم."],["Dear Mom,","عزيزتي ماما،"],["Write your message in the middle.","اكتب رسالتك في الوسط."],["Thank you for my new bag.","شكراً على حقيبتي الجديدة."],["End with Love or From.","انتهِ بـ Love أو From."],["Love, Omar.","مع الحب، عمر."],["Write a thank you note.","اكتب بطاقة شكر."],["Write a birthday card.","اكتب بطاقة عيد ميلاد."],["Say something kind.","قل شيئاً لطيفاً."],["Draw a picture on the card.","ارسم صورة على البطاقة."]]],["Checking my work","&#9989;",[["Read your writing out loud.","اقرأ كتابتك بصوت عالٍ."],["Did you use a capital letter?","هل استخدمت حرفاً كبيراً؟"],["Did you use an end mark?","هل استخدمت علامة نهاية؟"],["Did you leave spaces?","هل تركت مسافات؟"],["Does your sentence make sense?","هل جملتك منطقية؟"],["Fix one thing at a time.","أصلح شيئاً واحداً في كل مرة."],["Add a word to make it better.","أضف كلمة لتجعلها أفضل."],["Show your work to a friend.","أظهر عملك لصديق."],["Be proud of your writing.","كن فخوراً بكتابتك."],["Keep your best work in a folder.","احفظ أفضل أعمالك في ملف."]]]]},{"title":"Paragraphs & Simple Types","subtitle":"Grade 2 — topic sentences, details, narrative, opinion, letters","cats":[["Planning first","&#129504;",[["Think before you write.","فكر قبل أن تكتب."],["Choose one small topic.","اختر موضوعاً واحداً صغيراً."],["Make a list of your ideas.","اصنع قائمة بأفكارك."],["Draw a web of your ideas.","ارسم شبكة لأفكارك."],["Put the ideas in order.","رتب الأفكار."],["Which idea comes first?","أي فكرة تأتي أولاً؟"],["Cross out ideas that do not fit.","اشطب الأفكار التي لا تناسب."],["A plan makes writing easier.","الخطة تجعل الكتابة أسهل."],["Keep your plan next to you.","أبقِ خطتك بجانبك."],["Now start writing.","الآن ابدأ الكتابة."]]],["Parts of a paragraph","&#128209;",[["A paragraph is about one topic.","الفقرة عن موضوع واحد."],["Begin with a topic sentence.","ابدأ بجملة موضوع."],["My dog is the best pet.","كلبي أفضل حيوان منزلي."],["Then add detail sentences.","ثم أضف جملاً تفصيلية."],["He plays with me every day.","يلعب معي كل يوم."],["He keeps me company.","يؤنسني."],["Give three details if you can.","أعطِ ثلاث تفاصيل إذا استطعت."],["End with a closing sentence.","انتهِ بجملة ختامية."],["I love my dog very much.","أحب كلبي كثيراً."],["Indent the first line.","أزح السطر الأول."]]],["Staying on topic","&#127919;",[["Every sentence must fit the topic.","كل جملة يجب أن تناسب الموضوع."],["Do not add other ideas.","لا تضف أفكاراً أخرى."],["Which sentence does not belong?","أي جملة لا تنتمي؟"],["Cross out the extra sentence.","اشطب الجملة الزائدة."],["Reread your topic sentence.","أعد قراءة جملة الموضوع."],["Does each detail support it?","هل كل تفصيل يدعمها؟"],["One topic for each paragraph.","موضوع واحد لكل فقرة."],["Start a new paragraph for a new idea.","ابدأ فقرة جديدة لفكرة جديدة."],["Your reader will follow you easily.","قارئك سيتابعك بسهولة."],["Clear writing is organized writing.","الكتابة الواضحة كتابة منظمة."]]],["Sequence words","&#10145;",[["First, next, then, after that, finally.","أولاً، بعدها، ثم، بعد ذلك، أخيراً."],["First, I woke up early.","أولاً، استيقظت مبكراً."],["Next, I ate my breakfast.","بعدها، تناولت فطوري."],["Then, I walked to school.","ثم، مشيت إلى المدرسة."],["Finally, I met my friends.","أخيراً، قابلت أصدقائي."],["Put a comma after the word.","ضع فاصلة بعد الكلمة."],["Sequence words show the order.","كلمات التسلسل تُظهر الترتيب."],["Use them in instructions too.","استخدمها في التعليمات أيضاً."],["Write how to make a sandwich.","اكتب كيف تصنع ساندويشاً."],["Do not use first twice.","لا تستخدم first مرتين."]]],["Personal narrative","&#128214;",[["A personal narrative is your true story.","السرد الشخصي قصتك الحقيقية."],["Write about one real event.","اكتب عن حدث حقيقي واحد."],["Use the word I.","استخدم كلمة I."],["Tell where and when it happened.","قل أين ومتى حدث."],["Tell who was with you.","قل من كان معك."],["Describe what you saw and heard.","صف ما رأيت وسمعت."],["Tell how you felt.","قل كيف شعرت."],["Tell what happened at the end.","قل ما حدث في النهاية."],["Why do you remember this day?","لماذا تتذكر هذا اليوم؟"],["Give your story a title.","أعطِ قصتك عنواناً."]]],["Opinion writing","&#9878;",[["An opinion tells what you think.","الرأي يقول ما تفكر به."],["Begin with your opinion.","ابدأ برأيك."],["I think summer is the best season.","أظن أن الصيف أفضل فصل."],["Give two or three reasons.","أعطِ سببين أو ثلاثة."],["One reason is that we can swim.","سبب واحد أننا نستطيع أن نسبح."],["Use because to explain.","استخدم because للشرح."],["Use also to add a reason.","استخدم also لإضافة سبب."],["End by repeating your opinion.","انتهِ بإعادة رأيك."],["That is why I love summer.","لهذا أحب الصيف."],["Facts are different from opinions.","الحقائق مختلفة عن الآراء."]]],["Informative writing","&#128218;",[["Informative writing teaches the reader.","الكتابة المعلوماتية تعلّم القارئ."],["Choose a topic you know well.","اختر موضوعاً تعرفه جيداً."],["Tell true facts, not opinions.","قل حقائق صحيحة، لا آراء."],["Cats are mammals with soft fur.","القطط ثدييات لها فرو ناعم."],["Use real information.","استخدم معلومات حقيقية."],["Group facts that go together.","اجمع الحقائق التي تتناسب."],["Add a drawing with a label.","أضف رسماً مع تسمية."],["Use words from the topic.","استخدم كلمات من الموضوع."],["End with an interesting fact.","انتهِ بحقيقة مثيرة."],["Do not copy from the book.","لا تنسخ من الكتاب."]]],["Letters & messages","&#128233;",[["A friendly letter has five parts.","الرسالة الودية لها خمسة أجزاء."],["Date, greeting, body, closing, signature.","التاريخ، التحية، المتن، الخاتمة، التوقيع."],["Put the date at the top.","ضع التاريخ في الأعلى."],["Dear Grandma, with a comma.","Dear Grandma، بفاصلة."],["Write your news in the body.","اكتب أخبارك في المتن."],["Ask her a question too.","اسألها سؤالاً أيضاً."],["Close with Love or Your friend.","أغلق بـ Love أو Your friend."],["Sign your name at the end.","وقع باسمك في النهاية."],["Write an invitation to your party.","اكتب دعوة لحفلتك."],["Say the day, time and place.","قل اليوم والوقت والمكان."]]],["Better word choice","&#11088;",[["Instead of big, say huge.","بدلاً من big، قل huge."],["Instead of nice, say kind.","بدلاً من nice، قل kind."],["Instead of said, say whispered.","بدلاً من said، قل whispered."],["Instead of walked, say marched.","بدلاً من walked، قل marched."],["Strong verbs make writing exciting.","الأفعال القوية تجعل الكتابة مثيرة."],["Do not use very too often.","لا تستخدم very كثيراً."],["Change one weak word in your work.","غيّر كلمة ضعيفة في عملك."],["Keep a list of good words.","احتفظ بقائمة كلمات جيدة."],["Read a lot to learn new words.","اقرأ كثيراً لتتعلم كلمات جديدة."],["The right word makes a difference.","الكلمة الصحيحة تصنع فرقاً."]]],["Revising & editing","&#9998;",[["Revising means making ideas better.","المراجعة تعني تحسين الأفكار."],["Add a detail that is missing.","أضف تفصيلاً ناقصاً."],["Take out a sentence you repeated.","احذف جملة كررتها."],["Editing means fixing mistakes.","التحرير يعني إصلاح الأخطاء."],["Check capital letters.","تحقق من الحروف الكبيرة."],["Check end marks and commas.","تحقق من علامات النهاية والفواصل."],["Check spelling word by word.","تحقق من الهجاء كلمة كلمة."],["Read it aloud to hear mistakes.","اقرأها بصوت عالٍ لتسمع الأخطاء."],["Then write your final copy neatly.","ثم اكتب نسختك النهائية بخط مرتب."],["Good writers always make changes.","الكتّاب الجيدون يغيرون دائماً."]]]]},{"title":"Story Craft & Structure","subtitle":"Grade 3 — planning, dialogue, beginnings and endings, editing","cats":[["Planning with an outline","&#128203;",[["An outline is a writing map.","المخطط خريطة للكتابة."],["Write your main idea at the top.","اكتب فكرتك الرئيسية في الأعلى."],["List three paragraph ideas.","اكتب ثلاث أفكار للفقرات."],["Add two details under each.","أضف تفصيلين تحت كل واحدة."],["Use short notes, not sentences.","استخدم ملاحظات قصيرة، لا جملاً."],["A graphic organizer helps you plan.","المنظم البياني يساعدك في التخطيط."],["Beginning, middle, end.","بداية، وسط، نهاية."],["Check your plan before writing.","تحقق من خطتك قبل الكتابة."],["You can change your plan later.","يمكنك أن تغير خطتك لاحقاً."],["Planning saves time in the end.","التخطيط يوفر الوقت في النهاية."]]],["Strong beginnings","&#128073;",[["Your first sentence must grab attention.","جملتك الأولى يجب أن تجذب الانتباه."],["Start with a sound: Bang!","ابدأ بصوت: Bang!"],["Start with a question.","ابدأ بسؤال."],["Have you ever been really lost?","هل تهت يوماً حقاً؟"],["Start with dialogue.","ابدأ بحوار."],["Start with an action.","ابدأ بحركة."],["I ran as fast as I could.","ركضت بأقصى سرعة."],["Do not start with My story is about.","لا تبدأ بـ My story is about."],["Try three different beginnings.","جرّب ثلاث بدايات مختلفة."],["Choose the one you like best.","اختر التي تحبها أكثر."]]],["The middle of the story","&#128214;",[["The middle has the problem.","الوسط فيه المشكلة."],["Something must go wrong.","شيء ما يجب أن يحدث خطأً."],["Then the character tries to fix it.","ثم الشخصية تحاول أن تصلحه."],["Add more than one attempt.","أضف أكثر من محاولة."],["Build excitement step by step.","ابنِ الإثارة خطوة بخطوة."],["Slow down at the important part.","أبطئ عند الجزء المهم."],["Describe what the character felt.","صف ما شعرت به الشخصية."],["Show, do not just tell.","أظهر، لا تخبر فقط."],["Her hands were shaking.","كانت يداها ترتجفان."],["That shows she was afraid.","هذا يُظهر أنها كانت خائفة."]]],["Strong endings","&#127937;",[["The ending solves the problem.","النهاية تحل المشكلة."],["Tell how the character felt at the end.","قل كيف شعرت الشخصية في النهاية."],["Tell what the character learned.","قل ما تعلمته الشخصية."],["Do not end with The End only.","لا تنتهِ بـ The End فقط."],["Do not end with I woke up.","لا تنتهِ بـ I woke up."],["Circle back to the beginning.","عُد إلى البداية."],["Leave the reader satisfied.","اترك القارئ راضياً."],["One or two sentences is enough.","جملة أو جملتان كافيتان."],["Reread your ending aloud.","أعد قراءة نهايتك بصوت عالٍ."],["Does it feel finished?","هل تبدو منتهية؟"]]],["Dialogue","&#128172;",[["Dialogue is what characters say.","الحوار هو ما تقوله الشخصيات."],["Use quotation marks around the words.","استخدم علامات التنصيص حول الكلمات."],["'I am ready,' said Omar.","'أنا مستعد،' قال عمر."],["Put a comma inside the quotes.","ضع فاصلة داخل التنصيص."],["Start a new line for a new speaker.","ابدأ سطراً جديداً لمتكلم جديد."],["Use words other than said.","استخدم كلمات غير said."],["Whispered, shouted, asked, replied.","همس، صرخ، سأل، أجاب."],["Dialogue makes a story come alive.","الحوار يجعل القصة تنبض بالحياة."],["Do not write too much dialogue.","لا تكتب حواراً كثيراً جداً."],["Mix dialogue with description.","اخلط الحوار بالوصف."]]],["Descriptive writing","&#127912;",[["Use all five senses.","استخدم الحواس الخمس."],["What did you see?","ماذا رأيت؟"],["What did you hear?","ماذا سمعت؟"],["What did you smell?","ماذا شممت؟"],["The bread smelled warm and sweet.","الخبز كانت رائحته دافئة وحلوة."],["Use a comparison with like or as.","استخدم مقارنة بـ like أو as."],["The snow was like white sugar.","الثلج كان مثل السكر الأبيض."],["Choose exact nouns.","اختر أسماء دقيقة."],["Say oak tree, not just tree.","قل oak tree، لا tree فقط."],["Paint a picture with words.","ارسم صورة بالكلمات."]]],["Informative paragraphs","&#128218;",[["Pick a topic and research it.","اختر موضوعاً وابحث عنه."],["Write three facts you learned.","اكتب ثلاث حقائق تعلمتها."],["Put each fact in your own words.","ضع كل حقيقة بكلماتك."],["Start with a strong topic sentence.","ابدأ بجملة موضوع قوية."],["Group related facts together.","اجمع الحقائق المرتبطة معاً."],["Add a text feature like a diagram.","أضف ملمحاً مثل مخطط."],["Use topic vocabulary correctly.","استخدم مفردات الموضوع بشكل صحيح."],["Explain any difficult words.","اشرح أي كلمات صعبة."],["End with why it matters.","انتهِ بسبب أهميته."],["Name where you found the facts.","اذكر من أين وجدت الحقائق."]]],["Opinion with reasons","&#9878;",[["State your opinion in one sentence.","اذكر رأيك في جملة واحدة."],["Give three reasons, each in a paragraph.","أعطِ ثلاثة أسباب، كل في فقرة."],["Start each with a reason word.","ابدأ كل واحدة بكلمة سبب."],["First of all, more importantly, finally.","أولاً، والأهم، وأخيراً."],["Support each reason with an example.","ادعم كل سبب بمثال."],["For example, last week I saw...","على سبيل المثال، الأسبوع الماضي رأيت..."],["Think about who will read it.","فكر بمن سيقرأها."],["Use polite but strong language.","استخدم لغة مهذبة لكن قوية."],["End by asking for action.","انتهِ بطلب إجراء."],["Please think about this idea.","من فضلك فكر في هذه الفكرة."]]],["Connecting ideas","&#128279;",[["Also adds another idea.","also تضيف فكرة أخرى."],["But shows a difference.","but تُظهر اختلافاً."],["Because gives a reason.","because تعطي سبباً."],["So shows a result.","so تُظهر نتيجة."],["For example introduces proof.","for example تقدم إثباتاً."],["Another reason is...","سبب آخر هو..."],["In the same way shows similarity.","in the same way تُظهر تشابهاً."],["Do not start every sentence with and.","لا تبدأ كل جملة بـ and."],["Combine two short sentences.","ادمج جملتين قصيرتين."],["Smooth writing is easy to read.","الكتابة السلسة سهلة القراءة."]]],["Editing checklist","&#9989;",[["Check every sentence is complete.","تحقق أن كل جملة كاملة."],["Check capital letters at the start.","تحقق من الحروف الكبيرة في البداية."],["Check names start with capitals.","تحقق أن الأسماء تبدأ بحروف كبيرة."],["Check end marks on every sentence.","تحقق من علامات النهاية في كل جملة."],["Check commas in your lists.","تحقق من الفواصل في قوائمك."],["Check the spelling of tricky words.","تحقق من هجاء الكلمات الصعبة."],["Check your paragraphs are indented.","تحقق أن فقراتك مُزاحة."],["Read it backwards for spelling.","اقرأها بالعكس للهجاء."],["Swap with a partner and check.","تبادل مع شريك وتحقق."],["Then write your neat final copy.","ثم اكتب نسختك النهائية المرتبة."]]]]},{"title":"Essays & Report Writing","subtitle":"Grade 4 — five paragraphs, hooks, evidence, summaries, letters","cats":[["Essay structure","&#128209;",[["An essay has an introduction, body and conclusion.","المقال له مقدمة ومتن وخاتمة."],["The five paragraph essay is a good model.","مقال الخمس فقرات نموذج جيد."],["One introduction, three body paragraphs, one conclusion.","مقدمة، ثلاث فقرات متن، خاتمة."],["Each body paragraph covers one point.","كل فقرة متن تغطي نقطة واحدة."],["Plan all five before you write.","خطط للخمس كلها قبل أن تكتب."],["Write the body paragraphs first if easier.","اكتب فقرات المتن أولاً إذا كان أسهل."],["Then write the introduction.","ثم اكتب المقدمة."],["Write the conclusion last.","اكتب الخاتمة أخيراً."],["Keep each paragraph a similar length.","أبقِ كل فقرة بطول مشابه."],["Structure helps the reader follow.","البناء يساعد القارئ ليتابع."]]],["Hooks & introductions","&#129693;",[["A hook grabs the reader's attention.","الخطّاف يجذب انتباه القارئ."],["Start with a surprising fact.","ابدأ بحقيقة مفاجئة."],["Start with a question.","ابدأ بسؤال."],["Start with a short story.","ابدأ بقصة قصيرة."],["Start with a quotation.","ابدأ باقتباس."],["After the hook, give background.","بعد الخطّاف، أعطِ خلفية."],["End the introduction with your main point.","انتهِ من المقدمة بنقطتك الرئيسية."],["This sentence is the thesis.","هذه الجملة هي فكرة البحث."],["Keep the introduction short.","أبقِ المقدمة قصيرة."],["Three or four sentences is enough.","ثلاث أو أربع جمل كافية."]]],["Body paragraphs","&#128221;",[["Begin with a topic sentence.","ابدأ بجملة موضوع."],["Then give your evidence.","ثم أعطِ دليلك."],["Evidence can be a fact or example.","الدليل يمكن أن يكون حقيقة أو مثالاً."],["Then explain what the evidence shows.","ثم اشرح ما يُظهره الدليل."],["This shows that...","هذا يُظهر أن..."],["End with a linking sentence.","انتهِ بجملة ربط."],["Keep one idea per paragraph.","أبقِ فكرة واحدة لكل فقرة."],["Put your strongest point last.","ضع نقطتك الأقوى أخيراً."],["Use a transition to start the next.","استخدم أداة ربط لتبدأ التالية."],["Each paragraph should be four to six sentences.","كل فقرة يجب أن تكون أربع إلى ست جمل."]]],["Conclusions","&#127937;",[["The conclusion wraps up your essay.","الخاتمة تلف مقالك."],["Restate your main point differently.","أعد ذكر نقطتك الرئيسية بشكل مختلف."],["Summarize your three reasons briefly.","لخص أسبابك الثلاثة بإيجاز."],["Do not add any new information.","لا تضف أي معلومة جديدة."],["End with a thought for the reader.","انتهِ بفكرة للقارئ."],["Or end with a call to action.","أو انتهِ بدعوة للعمل."],["Avoid In conclusion every time.","تجنب In conclusion كل مرة."],["Try To sum up or Clearly.","جرّب To sum up أو Clearly."],["Keep it the same length as the introduction.","أبقِها بنفس طول المقدمة."],["A strong ending leaves an impression.","النهاية القوية تترك أثراً."]]],["Summarizing","&#9999;",[["A summary is much shorter than the text.","الملخص أقصر كثيراً من النص."],["Keep only the main points.","أبقِ النقاط الرئيسية فقط."],["Remove examples and repetition.","احذف الأمثلة والتكرار."],["Use your own words.","استخدم كلماتك."],["Keep the original order.","أبقِ الترتيب الأصلي."],["Do not add your opinion.","لا تضف رأيك."],["Start by naming the text and author.","ابدأ بذكر النص والمؤلف."],["This article explains how...","هذا المقال يشرح كيف..."],["Aim for about one fifth the length.","استهدف حوالي خمس الطول."],["Check nothing important is missing.","تحقق أن لا شيء مهماً ناقص."]]],["Research reports","&#128218;",[["Choose a focused research question.","اختر سؤال بحث مركزاً."],["Find at least two sources.","اجد مصدرين على الأقل."],["Take notes in your own words.","خذ ملاحظات بكلماتك."],["Write one note per card or line.","اكتب ملاحظة واحدة لكل بطاقة أو سطر."],["Group your notes into categories.","اجمع ملاحظاتك في فئات."],["Each category becomes a paragraph.","كل فئة تصبح فقرة."],["Never copy sentences from a book.","لا تنسخ جملاً من كتاب أبداً."],["Copying is called plagiarism.","النسخ يُسمى سرقة أدبية."],["List your sources at the end.","اكتب مصادرك في النهاية."],["Write the author, title and date.","اكتب المؤلف والعنوان والتاريخ."]]],["Descriptive writing","&#127912;",[["Use sensory details throughout.","استخدم تفاصيل حسية في كل مكان."],["Choose precise adjectives.","اختر صفات دقيقة."],["Use strong verbs instead of adverbs.","استخدم أفعالاً قوية بدلاً من الأحوال."],["Say dashed instead of ran quickly.","قل dashed بدلاً من ran quickly."],["Add a simile or metaphor.","أضف تشبيهاً أو استعارة."],["Describe from one clear position.","صف من موضع واضح واحد."],["Move from big to small details.","انتقل من التفاصيل الكبيرة إلى الصغيرة."],["Do not describe everything.","لا تصف كل شيء."],["Choose the details that matter.","اختر التفاصيل المهمة."],["Let the reader imagine the rest.","دع القارئ يتخيل الباقي."]]],["Letters & emails","&#128231;",[["A formal letter uses full sentences.","الرسالة الرسمية تستخدم جملاً كاملة."],["Begin with Dear Mr or Dear Ms.","ابدأ بـ Dear Mr أو Dear Ms."],["State your purpose in the first line.","اذكر غرضك في السطر الأول."],["I am writing to ask about...","أكتب لأسأل عن..."],["Keep each paragraph to one point.","أبقِ كل فقرة لنقطة واحدة."],["Be polite and clear.","كن مهذباً وواضحاً."],["Close with Sincerely or Best regards.","أغلق بـ Sincerely أو Best regards."],["An email needs a clear subject line.","البريد يحتاج سطر موضوع واضح."],["Keep emails short.","أبقِ الرسائل الإلكترونية قصيرة."],["Check it before you send it.","تحقق منها قبل أن ترسلها."]]],["Transitions","&#10145;",[["However shows a contrast.","however تُظهر تناقضاً."],["Therefore shows a result.","therefore تُظهر نتيجة."],["In addition adds a point.","in addition تضيف نقطة."],["For instance gives an example.","for instance تعطي مثالاً."],["On the other hand gives the other side.","on the other hand تعطي الطرف الآخر."],["Meanwhile shows the same time.","meanwhile تُظهر الوقت نفسه."],["As a result shows a consequence.","as a result تُظهر نتيجة."],["Finally introduces your last point.","finally تقدم نقطتك الأخيرة."],["Put a comma after the transition.","ضع فاصلة بعد أداة الربط."],["Do not use the same one twice.","لا تستخدم الأداة نفسها مرتين."]]],["Revising","&#9998;",[["Read your draft after a break.","اقرأ مسودتك بعد راحة."],["Ask: is my point clear?","اسأل: هل نقطتي واضحة؟"],["Add evidence where it is thin.","أضف دليلاً حيث هو قليل."],["Cut sentences that repeat.","احذف الجمل المتكررة."],["Combine choppy sentences.","ادمج الجمل المتقطعة."],["Replace weak words with strong ones.","استبدل الكلمات الضعيفة بقوية."],["Move a paragraph if the order is wrong.","انقل فقرة إذا كان الترتيب خاطئاً."],["Check each paragraph has a topic sentence.","تحقق أن كل فقرة لها جملة موضوع."],["Then edit grammar and spelling.","ثم حرر القواعد والهجاء."],["Revising is where writing improves.","المراجعة هي حيث تتحسن الكتابة."]]]]},{"title":"Thesis, Research & Persuasion","subtitle":"Grade 5 — thesis statements, citing, compare and contrast, feedback","cats":[["Thesis statements","&#127919;",[["A thesis states your main argument.","فكرة البحث تذكر حجتك الرئيسية."],["It belongs at the end of the introduction.","مكانها في نهاية المقدمة."],["Make it specific, not general.","اجعلها محددة، لا عامة."],["Weak: School is important.","ضعيفة: المدرسة مهمة."],["Strong: Schools should teach coding from grade three.","قوية: المدارس يجب أن تعلم البرمجة من الصف الثالث."],["A thesis can preview your reasons.","فكرة البحث يمكن أن تستعرض أسبابك."],["It must be something you can prove.","يجب أن تكون شيئاً يمكنك إثباته."],["A fact is not a thesis.","الحقيقة ليست فكرة بحث."],["Revise your thesis after writing.","راجع فكرة بحثك بعد الكتابة."],["Every paragraph must serve the thesis.","كل فقرة يجب أن تخدم فكرة البحث."]]],["Kinds of essays","&#128218;",[["A narrative essay tells a story.","المقال السردي يحكي قصة."],["An expository essay explains.","المقال التفسيري يشرح."],["A persuasive essay argues a position.","المقال الإقناعي يدافع عن موقف."],["A descriptive essay paints a picture.","المقال الوصفي يرسم صورة."],["A compare and contrast essay shows both.","مقال المقارنة يُظهر الاثنين."],["Know your purpose before you start.","اعرف غرضك قبل أن تبدأ."],["Know who your reader is.","اعرف من قارئك."],["The purpose shapes your tone.","الغرض يشكل نبرتك."],["The reader shapes your vocabulary.","القارئ يشكل مفرداتك."],["Match the form to the task.","لائم الشكل مع المهمة."]]],["Compare & contrast","&#9878;",[["Compare means show similarities.","compare تعني أظهر التشابهات."],["Contrast means show differences.","contrast تعني أظهر الاختلافات."],["Choose two things worth comparing.","اختر شيئين يستحقان المقارنة."],["Use the block method or point method.","استخدم طريقة الكتل أو طريقة النقاط."],["Block: all of A, then all of B.","الكتل: كل A، ثم كل B."],["Point: one feature of both at a time.","النقاط: ملمح واحد لكليهما في كل مرة."],["Both, similarly, likewise show similarity.","both و similarly و likewise تُظهر التشابه."],["However, unlike, whereas show difference.","however و unlike و whereas تُظهر الاختلاف."],["A Venn diagram helps you plan.","مخطط فن يساعدك في التخطيط."],["End with which one you prefer and why.","انتهِ بأيهما تفضل ولماذا."]]],["Persuasive techniques","&#128170;",[["Use facts and statistics as proof.","استخدم الحقائق والأرقام كإثبات."],["Use an expert's opinion.","استخدم رأي خبير."],["Use a real example or story.","استخدم مثالاً أو قصة حقيقية."],["Appeal to the reader's values.","خاطب قيم القارئ."],["Ask a rhetorical question.","اسأل سؤالاً بلاغياً."],["Repeat your key idea for emphasis.","كرر فكرتك المفتاحية للتوكيد."],["Avoid exaggerating or lying.","تجنب المبالغة أو الكذب."],["Do not attack the other side.","لا تهاجم الطرف الآخر."],["Acknowledge the opposing view first.","اعترف بالرأي المعارض أولاً."],["Then explain why yours is stronger.","ثم اشرح لماذا رأيك أقوى."]]],["Research skills","&#128269;",[["Start with a focused question.","ابدأ بسؤال مركز."],["Use three or more sources.","استخدم ثلاثة مصادر أو أكثر."],["Prefer reliable and recent sources.","فضّل المصادر الموثوقة والحديثة."],["Check who published it.","تحقق من ناشره."],["Ask if the source has a bias.","اسأل هل المصدر متحيز."],["Compare what two sources say.","قارن ما يقوله مصدران."],["Record the source with every note.","سجّل المصدر مع كل ملاحظة."],["Organize notes under your subtopics.","نظم الملاحظات تحت موضوعاتك الفرعية."],["Then turn notes into paragraphs.","ثم حوّل الملاحظات إلى فقرات."],["Never copy and paste.","لا تنسخ وتلصق أبداً."]]],["Paraphrase & quote","&#34;",[["Paraphrasing means rewriting in your own words.","إعادة الصياغة تعني الكتابة بكلماتك."],["Read it, cover it, then write it.","اقرأها، غطِّها، ثم اكتبها."],["Change the words and the structure.","غيّر الكلمات والتركيب."],["Keep the original meaning exactly.","أبقِ المعنى الأصلي بدقة."],["Quote only when the words matter.","اقتبس فقط عندما تكون الكلمات مهمة."],["Keep quotations short.","أبقِ الاقتباسات قصيرة."],["Introduce every quotation.","قدّم كل اقتباس."],["According to the author, ...","وفقاً للمؤلف، ..."],["Explain the quotation afterwards.","اشرح الاقتباس بعد ذلك."],["Always name your source.","اذكر مصدرك دائماً."]]],["Citing sources","&#128218;",[["A citation credits the original writer.","الإسناد ينسب الفضل للكاتب الأصلي."],["Include the author's name.","ضمّن اسم المؤلف."],["Include the title of the work.","ضمّن عنوان العمل."],["Include the date and publisher.","ضمّن التاريخ والناشر."],["Add the page number for a quote.","أضف رقم الصفحة للاقتباس."],["For a website, add the link.","للموقع، أضف الرابط."],["List sources alphabetically.","اكتب المصادر أبجدياً."],["Put the list on its own page.","ضع القائمة في صفحة خاصة."],["Citing protects you from plagiarism.","الإسناد يحميك من السرقة الأدبية."],["It also makes your work credible.","ويجعل عملك موثوقاً أيضاً."]]],["Voice & audience","&#128483;",[["Voice is how your writing sounds.","الصوت هو كيف تبدو كتابتك."],["Formal writing avoids contractions.","الكتابة الرسمية تتجنب الاختصارات."],["Informal writing sounds like speaking.","الكتابة غير الرسمية تشبه الكلام."],["Use formal voice for school essays.","استخدم الصوت الرسمي لمقالات المدرسة."],["Use informal voice for a friendly letter.","استخدم الصوت غير الرسمي للرسالة الودية."],["Avoid slang in academic writing.","تجنب العامية في الكتابة الأكاديمية."],["Think about what your reader knows.","فكر بما يعرفه قارئك."],["Explain terms they may not know.","اشرح المصطلحات التي قد لا يعرفونها."],["Do not talk down to your reader.","لا تتعالَ على قارئك."],["Consistency of voice matters.","اتساق الصوت مهم."]]],["Peer feedback","&#129309;",[["Read your partner's work carefully.","اقرأ عمل شريكك بانتباه."],["Say what works well first.","قل ما ينجح جيداً أولاً."],["Be specific in your praise.","كن محدداً في مدحك."],["Then ask a helpful question.","ثم اسأل سؤالاً مفيداً."],["What did you mean here?","ماذا قصدت هنا؟"],["Suggest one clear improvement.","اقترح تحسيناً واضحاً واحداً."],["Do not rewrite it for them.","لا تعد كتابتها لهم."],["Be kind but honest.","كن لطيفاً لكن صادقاً."],["When you receive feedback, listen.","عندما تتلقى تقييماً، استمع."],["You decide what to change.","أنت تقرر ما تغيره."]]],["Revision strategies","&#9998;",[["Revise for ideas before grammar.","راجع الأفكار قبل القواعد."],["Read it aloud to hear problems.","اقرأها بصوت عالٍ لتسمع المشاكل."],["Highlight your thesis and topic sentences.","أبرز فكرة بحثك وجمل الموضوع."],["Check each paragraph supports the thesis.","تحقق أن كل فقرة تدعم فكرة البحث."],["Add evidence where it is weak.","أضف دليلاً حيث هو ضعيف."],["Delete anything off topic.","احذف أي شيء خارج الموضوع."],["Reorder paragraphs for better flow.","أعد ترتيب الفقرات لسلاسة أفضل."],["Shorten long sentences.","اختصر الجمل الطويلة."],["Then proofread for mechanics.","ثم دقق على الصحة اللغوية."],["Leave time between drafts.","اترك وقتاً بين المسودات."]]]]},{"title":"Argument, Style & Exam Writing","subtitle":"Grade 6 — claims and counterclaims, literary response, style, timed writing","cats":[["Argument writing","&#9878;",[["An argument is built on a claim.","الحجة تُبنى على ادعاء."],["Your claim must be debatable.","ادعاؤك يجب أن يكون قابلاً للجدل."],["Support it with evidence and reasoning.","ادعمه بالدليل والتعليل."],["Evidence is the proof you present.","الدليل هو الإثبات الذي تقدمه."],["Reasoning explains how it proves your claim.","التعليل يشرح كيف يثبت ادعاءك."],["Do not leave evidence unexplained.","لا تترك الدليل بلا شرح."],["Use credible sources only.","استخدم مصادر موثوقة فقط."],["Order your reasons from strong to strongest.","رتب أسبابك من القوي إلى الأقوى."],["Avoid emotional language alone.","تجنب اللغة العاطفية وحدها."],["Logic convinces a thoughtful reader.","المنطق يقنع القارئ المتأمل."]]],["Counterclaims","&#128172;",[["A counterclaim is the opposing view.","الادعاء المضاد هو الرأي المعارض."],["Name it fairly and accurately.","اذكره بعدل ودقة."],["Some people argue that...","بعض الناس يحتجون بأن..."],["Then respond with your rebuttal.","ثم رد بتفنيدك."],["However, this view overlooks...","لكن، هذا الرأي يتجاهل..."],["Acknowledging it makes you credible.","الاعتراف به يجعلك موثوقاً."],["Never mock the other side.","لا تسخر من الطرف الآخر أبداً."],["Concede a point if it is valid.","اعترف بنقطة إذا كانت صحيحة."],["While it is true that..., still...","رغم أنه صحيح أن...، إلا أن..."],["Place it before your conclusion.","ضعه قبل خاتمتك."]]],["Literary response","&#127917;",[["A literary response analyzes a text.","الاستجابة الأدبية تحلل نصاً."],["Name the title and author first.","اذكر العنوان والمؤلف أولاً."],["State your interpretation as a claim.","اذكر تفسيرك كادعاء."],["Support it with quotations.","ادعمه باقتباسات."],["Explain what the quotation shows.","اشرح ما يُظهره الاقتباس."],["Discuss character, theme or symbol.","ناقش الشخصية أو الفكرة أو الرمز."],["Write about the text in present tense.","اكتب عن النص بالمضارع."],["The narrator describes, not described.","الراوي يصف، لا وصف."],["Do not just retell the plot.","لا تعد حكي الحبكة فقط."],["Analysis explains why it matters.","التحليل يشرح لماذا هذا مهم."]]],["Show, don't tell","&#9999;",[["Telling states the feeling.","الإخبار يذكر الشعور."],["She was nervous.","كانت متوترة."],["Showing reveals it through detail.","الإظهار يكشفه عبر التفصيل."],["She checked the clock for the tenth time.","نظرت إلى الساعة للمرة العاشرة."],["Use action to reveal character.","استخدم الحركة لتكشف الشخصية."],["Use dialogue to reveal personality.","استخدم الحوار ليكشف الشخصية."],["Use setting to create mood.","استخدم المكان لتخلق الجو."],["Trust your reader to understand.","ثق بقارئك أنه سيفهم."],["Cut sentences that explain too much.","احذف الجمل التي تشرح كثيراً."],["Specific details are powerful.","التفاصيل المحددة قوية."]]],["Style & concision","&#9986;",[["Cut every word you do not need.","احذف كل كلمة لا تحتاجها."],["Due to the fact that becomes because.","due to the fact that تصبح because."],["In order to becomes to.","in order to تصبح to."],["Avoid very, really and a lot.","تجنب very و really و a lot."],["Prefer active voice.","فضّل المبني للمعلوم."],["Use strong verbs, not adverbs.","استخدم أفعالاً قوية، لا أحوالاً."],["Avoid repeating the same word.","تجنب تكرار الكلمة نفسها."],["Vary your sentence length.","نوّع طول جملك."],["Read it aloud to test the rhythm.","اقرأها بصوت عالٍ لتختبر الإيقاع."],["Clear beats clever every time.","الوضوح يتفوق على البراعة دائماً."]]],["Introductions & conclusions","&#129693;",[["Open with a hook that fits the topic.","افتح بخطّاف يناسب الموضوع."],["Give only the background needed.","أعطِ الخلفية اللازمة فقط."],["End the introduction with the thesis.","انتهِ من المقدمة بفكرة البحث."],["Do not announce your essay plan.","لا تعلن خطة مقالك."],["Avoid In this essay I will...","تجنب In this essay I will..."],["In the conclusion, synthesize, don't repeat.","في الخاتمة، اجمع، لا تكرر."],["Answer: so what?","أجب: وماذا يعني ذلك؟"],["Show why the argument matters.","أظهر لماذا الحجة مهمة."],["End with a memorable final line.","انتهِ بسطر أخير لا يُنسى."],["Never introduce a new argument there.","لا تقدم حجة جديدة هناك أبداً."]]],["Formatting & presentation","&#128196;",[["Write your name and date at the top.","اكتب اسمك والتاريخ في الأعلى."],["Give your work a clear title.","أعطِ عملك عنواناً واضحاً."],["Indent or space your paragraphs.","أزح فقراتك أو باعد بينها."],["Use headings in a long report.","استخدم عناوين في تقرير طويل."],["Number your pages.","رقّم صفحاتك."],["Add a works cited page at the end.","أضف صفحة مصادر في النهاية."],["Use the same font and size throughout.","استخدم الخط والحجم نفسه في كل مكان."],["Add a figure caption under each image.","أضف تعليقاً تحت كل صورة."],["Neat presentation shows respect.","العرض المرتب يُظهر احتراماً."],["Follow the format your teacher asked for.","اتبع الشكل الذي طلبه أستاذك."]]],["Timed & exam writing","&#9201;",[["Read the prompt twice.","اقرأ السؤال مرتين."],["Underline the key task words.","ضع خطاً تحت كلمات المهمة الرئيسية."],["Explain, compare, argue, describe.","اشرح، قارن، احتج، صف."],["Spend five minutes planning.","اصرف خمس دقائق في التخطيط."],["Write a quick outline, not a draft.","اكتب مخططاً سريعاً، لا مسودة."],["Watch the clock as you write.","راقب الساعة وأنت تكتب."],["Leave five minutes to check.","اترك خمس دقائق للتحقق."],["Answer the question that was asked.","أجب على السؤال المطروح."],["A clear simple essay beats an unfinished one.","مقال بسيط واضح أفضل من غير مكتمل."],["Write legibly under pressure.","اكتب بخط مقروء تحت الضغط."]]],["Common weaknesses","&#9888;",[["A missing or vague thesis.","فكرة بحث ناقصة أو مبهمة."],["Paragraphs with no topic sentence.","فقرات بلا جملة موضوع."],["Evidence with no explanation.","دليل بلا شرح."],["Repeating the same point.","تكرار النقطة نفسها."],["Going off topic in the middle.","الخروج عن الموضوع في الوسط."],["Sentences that run on too long.","جمل متصلة طويلة جداً."],["Switching tenses without reason.","تغيير الأزمنة بلا سبب."],["Using you in a formal essay.","استخدام you في مقال رسمي."],["Ending too abruptly.","الانتهاء بشكل مفاجئ جداً."],["Not leaving time to proofread.","عدم ترك وقت للتدقيق."]]],["Becoming a writer","&#11088;",[["Write something every day.","اكتب شيئاً كل يوم."],["Keep a notebook of ideas.","احتفظ بدفتر أفكار."],["Read the kind of writing you want to do.","اقرأ نوع الكتابة التي تريد أن تكتبها."],["Notice how other writers do it.","لاحظ كيف يفعلها كتّاب آخرون."],["Copy a style as practice, not as work.","قلّد أسلوباً كتدريب، لا كعمل."],["Accept that first drafts are rough.","اقبل أن المسودات الأولى خشنة."],["Ask for feedback and use it.","اطلب تقييماً واستخدمه."],["Keep your old work to see your progress.","احتفظ بأعمالك القديمة لترى تقدمك."],["Enter a writing competition.","شارك في مسابقة كتابة."],["Writing is a skill, not a talent.","الكتابة مهارة، لا موهبة."]]]]}];
+
+const SPK='<svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 2.2v2.1a7.7 7.7 0 0 1 0 15.4v2.1a9.8 9.8 0 0 0 0-19.6z"/></svg>';
+const TCK='<svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.1 14.6-4-4 1.5-1.5 2.5 2.5 5.2-5.2 1.5 1.5-6.7 6.7z"/></svg>';
+
+let done={};
+try{done=JSON.parse(localStorage.getItem('writK12')||'{}')}catch(e){done={}}
+function save(){try{localStorage.setItem('writK12',JSON.stringify(done))}catch(e){}}
+
+let cur=0;
+try{const h=location.hash.replace('#level-','');if(h&&+h>=1&&+h<=10)cur=+h-1;}catch(e){}
+
+const listEl=document.getElementById('list');
+const levelsEl=document.getElementById('levels');
+
+function levelDone(li){
+  let n=0;
+  for(const k in done){ if(k.indexOf('L'+li+'-')===0) n++; }
+  return n;
+}
+function drawLevels(){
+  levelsEl.innerHTML=LEVELS.map((L,i)=>
+    '<button class="lv'+(i===cur?' sel':'')+'" data-lv="'+i+'">'+
+    '<b>Grade '+(i+1)+'</b><span>'+L.title+'</span><small>'+levelDone(i)+'/100 learned</small></button>').join('');
+  const sel=levelsEl.querySelector('.lv.sel');
+  if(sel)sel.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+}
+function render(){
+  const L=LEVELS[cur];
+  document.getElementById('lvTitle').textContent='Level '+(cur+1)+' — '+L.title;
+  document.getElementById('lvSub').textContent=L.subtitle;
+  let n=0,html='';
+  L.cats.forEach((cat,ci)=>{
+    html+='<h2 class="cat"><span>'+cat[1]+' '+cat[0]+'</span>'+
+      '<button class="btn blue" data-cat="'+ci+'">&#9654; Section</button></h2><div class="group" data-g="'+ci+'">';
+    cat[2].forEach(sn=>{
+      n++;
+      const id='L'+cur+'-'+n;
+      html+='<div class="item'+(done[id]?' done':'')+'" id="'+id+'" data-en="'+sn[0].replace(/"/g,'&quot;')+'">'+
+        '<div class="num">'+n+'</div><div class="txt"><div class="en">'+sn[0]+'</div>'+
+        '<div class="ar">'+sn[1]+'</div></div><div class="acts">'+
+        '<button class="icon speak" aria-label="Listen">'+SPK+'</button>'+
+        '<button class="icon tick" aria-label="Mark learned">'+TCK+'</button></div></div>';
+    });
+    html+='</div>';
+  });
+  listEl.innerHTML=html;
+  items=[...document.querySelectorAll('.item')];
+  document.getElementById('q').value='';
+  updateCount(); drawLevels();
+  try{history.replaceState(null,'','#level-'+(cur+1))}catch(e){location.hash='level-'+(cur+1)}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+let items=[];
+function updateCount(){
+  const d=levelDone(cur), all=Object.keys(done).length;
+  document.getElementById('progBar').style.width=d+'%';
+  document.getElementById('progTxt').textContent=d+' of 100 in this level';
+  document.getElementById('count').textContent=all+' of 600 marked as learned';
+}
+function go(i){ if(i<0||i>=LEVELS.length)return; stopAll(); cur=i; render(); }
+levelsEl.addEventListener('click',e=>{const b=e.target.closest('[data-lv]'); if(b)go(+b.dataset.lv);});
+document.getElementById('prevLv').onclick=()=>go(cur-1);
+document.getElementById('nextLv').onclick=()=>go(cur+1);
+window.addEventListener('hashchange',()=>{const h=location.hash.replace('#level-','');if(h&&+h-1!==cur)go(+h-1);});
+
+// ---- speech ----
+const synth=window.speechSynthesis;
+const statusEl=document.getElementById('status');
+const sel=document.getElementById('voiceSel');
+const rate=document.getElementById('rate');
+const pitch=document.getElementById('pitch');
+let voices=[], voice=null, queue=[], qi=0, playing=false, unlocked=false, everSpoke=false;
+let kidOn=true, usOnlyOn=true;
+function setStatus(t){statusEl.innerHTML=t}
+function loadVoices(){
+  if(!synth){sel.innerHTML='<option>Not supported</option>';
+    setStatus('This browser cannot read aloud. Open the page in Chrome or Safari.');return}
+  const all=synth.getVoices();
+  const us=all.filter(v=>/en[-_]US/i.test(v.lang));
+  voices=(usOnlyOn&&us.length)?us:all.filter(v=>/^en/i.test(v.lang));
+  if(!voices.length)voices=us.length?us:all;
+  if(!voices.length){sel.innerHTML='<option>No voices yet</option>';return}
+  const cn=voice?voice.name:null;
+  sel.innerHTML=voices.map((v,i)=>'<option value="'+i+'">'+v.name+' — '+v.lang+'</option>').join('');
+  let k=voices.findIndex(v=>v.name===cn);
+  if(k<0){
+    k=voices.findIndex(v=>v.lang==='en-US'&&/Samantha|Google US|Aria|Jenny|Nicky|Allison/i.test(v.name));
+    if(k<0)k=voices.findIndex(v=>v.lang==='en-US');
+    if(k<0)k=0;
+  }
+  sel.value=k; voice=voices[k];
+}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices;[250,800,2000,4000].forEach(ms=>setTimeout(loadVoices,ms));}
+sel.onchange=()=>{voice=voices[+sel.value]||null;speakText('Hi! My name is Sam.')};
+function unlock(){if(unlocked||!synth)return;unlocked=true;
+  try{const w=new SpeechSynthesisUtterance(' ');w.volume=0;synth.speak(w)}catch(e){}}
+document.addEventListener('touchstart',unlock,{once:true});
+document.addEventListener('click',unlock,{once:true});
+rate.oninput=()=>document.getElementById('rateVal').textContent=(+rate.value).toFixed(2)+'×';
+function clearMark(){document.querySelectorAll('.item.speaking').forEach(e=>e.classList.remove('speaking'))}
+function stopAll(){playing=false;queue=[];if(synth){try{synth.cancel()}catch(e){}}clearMark()}
+function blocked(){setStatus('<b>No sound.</b> Check the volume and the silent switch. If it is still quiet, tap <b>&#8599; Open in browser</b> above and try again.')}
+function speakText(text,then){
+  if(!synth){setStatus('This browser cannot read aloud.');if(then)then();return}
+  unlock();
+  try{synth.cancel()}catch(e){}
+  if(synth.paused){try{synth.resume()}catch(e){}}
+  if(!voice)loadVoices();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang=(voice&&voice.lang)||'en-US';
+  u.rate=+rate.value*(kidOn?1.06:1);
+  u.pitch=kidOn?+pitch.value:1;
+  u.volume=1;
+  if(voice)u.voice=voice;
+  let started=false;
+  u.onstart=()=>{started=true;everSpoke=true;setStatus('Playing…')};
+  u.onend=()=>{if(everSpoke)setStatus('');if(then)setTimeout(then,400)};
+  u.onerror=e=>{if(!everSpoke)blocked();else setStatus('Sound stopped: '+((e&&e.error)||'error'));if(then)setTimeout(then,200)};
+  setTimeout(()=>{if(!started&&!everSpoke)blocked()},2200);
+  try{synth.speak(u)}catch(e){blocked()}
+}
+function say(el,then){
+  clearMark(); el.classList.add('speaking');
+  el.scrollIntoView({block:'center',behavior:'smooth'});
+  speakText(el.dataset.en.replace(/&amp;/g,'and'),()=>{el.classList.remove('speaking');if(then)then()});
+}
+function runQueue(){if(!playing||qi>=queue.length){playing=false;clearMark();return}say(queue[qi++],runQueue)}
+function play(els){stopAll();if(!els.length)return;queue=els;qi=0;playing=true;runQueue()}
+function visible(){return items.filter(i=>i.style.display!=='none')}
+
+listEl.addEventListener('click',e=>{
+  const sc=e.target.closest('[data-cat]');
+  if(sc){const g=listEl.querySelector('.group[data-g="'+sc.dataset.cat+'"]');
+    play([...g.querySelectorAll('.item')].filter(i=>i.style.display!=='none'));return}
+  const sp=e.target.closest('.icon.speak');
+  if(sp){stopAll();say(sp.closest('.item'));return}
+  const tk=e.target.closest('.icon.tick');
+  if(tk){const it=tk.closest('.item');
+    done[it.id]=!done[it.id]; if(!done[it.id])delete done[it.id];
+    it.classList.toggle('done',!!done[it.id]); save(); updateCount(); drawLevels(); return}
+});
+document.getElementById('playAll').onclick=()=>play(visible());
+document.getElementById('playView').onclick=()=>play(visible());
+document.getElementById('stopBtn').onclick=stopAll;
+const arBtn=document.getElementById('arBtn');
+arBtn.onclick=()=>{const off=document.body.classList.toggle('hide-ar');
+  arBtn.classList.toggle('on',!off);arBtn.innerHTML='&#127462; Arabic: '+(off?'off':'on')};
+document.getElementById('q').oninput=e=>{
+  const t=e.target.value.trim().toLowerCase();
+  items.forEach(i=>{i.style.display=(!t||i.textContent.toLowerCase().includes(t))?'':'none'});
+  listEl.querySelectorAll('.group').forEach(g=>{
+    const any=[...g.querySelectorAll('.item')].some(i=>i.style.display!=='none');
+    g.style.display=any?'':'none';
+    if(g.previousElementSibling)g.previousElementSibling.style.display=any?'':'none';
+  });
+};
+function pitchLabel(){const v=+pitch.value;
+  document.getElementById('pitchVal').textContent=!kidOn?'grown-up':v>=1.75?'little kid':v>=1.5?'kid':v>=1.25?'older kid':'teen'}
+pitch.oninput=()=>{if(!kidOn){kidOn=true;kidBtn.classList.add('on');kidBtn.innerHTML='\u{1F9D2} Kid voice: on'}pitchLabel()};
+pitch.onchange=()=>speakText('Hi! My name is Sam.');
+const kidBtn=document.getElementById('kidBtn');
+kidBtn.onclick=()=>{kidOn=!kidOn;kidBtn.classList.toggle('on',kidOn);
+  kidBtn.innerHTML='\u{1F9D2} Kid voice: '+(kidOn?'on':'off');pitchLabel();speakText('Hi! My name is Sam.')};
+const usBtn=document.getElementById('usOnly');
+usBtn.onclick=()=>{usOnlyOn=!usOnlyOn;usBtn.classList.toggle('on',usOnlyOn);
+  usBtn.innerHTML='\u{1F1FA}\u{1F1F8} US voices only: '+(usOnlyOn?'on':'off');voice=null;loadVoices()};
+document.getElementById('testBtn').onclick=()=>{setStatus('Testing…');speakText('Hi! My name is Sam. Can you hear me?')};
+pitchLabel();
+
+// ---- sound check ----
+const diagEl=document.getElementById('diag');
+function beep(){return new Promise(res=>{try{
+  const AC=window.AudioContext||window.webkitAudioContext; if(!AC)return res('no WebAudio');
+  const ctx=new AC();
+  const go=()=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=660;
+    g.gain.value=.25;o.connect(g);g.connect(ctx.destination);o.start();
+    setTimeout(()=>{o.stop();res(ctx.state==='running'?'OK (you should have heard a beep)':'blocked ('+ctx.state+')')},400)};
+  if(ctx.state==='suspended'){ctx.resume().then(go).catch(()=>res('blocked (suspended)'))}else{go()}
+}catch(e){res('error: '+e.message)}})}
+document.getElementById('diagBtn').onclick=async()=>{
+  diagEl.style.display='block';
+  const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+  const all=synth?synth.getVoices():[];
+  const us=all.filter(v=>/en[-_]US/i.test(v.lang));
+  const L=['1. Inside app viewer (iframe): '+(inFrame?'YES':'no'),
+           '2. Speech support: '+(synth?'yes':'NO'),
+           '3. Voices found: '+all.length+'  (US: '+us.length+')',
+           '4. Beep test: testing...'];
+  diagEl.textContent=L.join('\n');
+  const b=await beep(); L[3]='4. Beep test: '+b; L.push('5. Speech test: speaking...');
+  diagEl.textContent=L.join('\n');
+  let spoke=false;
+  if(synth){try{synth.cancel();const u=new SpeechSynthesisUtterance('Testing one two three.');
+    u.lang='en-US';if(voice)u.voice=voice;u.rate=.9;u.pitch=kidOn?+pitch.value:1;
+    u.onstart=()=>{spoke=true};synth.speak(u)}catch(e){}}
+  setTimeout(()=>{
+    L[4]='5. Speech test: '+(spoke?'OK (voice played)':'NO SOUND');
+    if(!spoke&&inFrame)L.push('→ Tap "Open in browser" above, then run Sound check again.');
+    else if(!spoke)L.push('→ Raise the volume and turn OFF the silent switch, then try again.');
+    diagEl.textContent=L.join('\n');
+  },2500);
+};
+try{document.getElementById('openOut').href=location.href}catch(e){}
+window.addEventListener('pagehide',stopAll);
+render();
+</script>
+</body>
+</html>
