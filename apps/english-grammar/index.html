@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Grammar — Grades 1 to 6</title>
+<style>
+:root{
+  --bg:#fdf8f1; --card:#fff; --ink:#23201c; --muted:#8a8178;
+  --line:#ece2d6; --accent:#e8743b; --accent-soft:#fdeee6;
+  --blue:#2f6fa8; --blue-soft:#e8f1f8; --green:#3f8f5f;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);padding-bottom:92px;line-height:1.5;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+header{background:linear-gradient(160deg,#e8743b,#d2552a);color:#fff;padding:22px 0 16px;border-radius:0 0 26px 26px}
+header h1{margin:0 0 4px;font-size:1.3rem;letter-spacing:-.01em}
+header p{margin:0;font-size:.88rem;opacity:.93}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px}
+.levels{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:12px 14px 4px;margin:0 -14px}
+.levels::-webkit-scrollbar{display:none}
+.lv{flex:0 0 auto;scroll-snap-align:center;min-width:132px;background:rgba(255,255,255,.18);
+ border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:14px;padding:8px 12px;cursor:pointer;text-align:left}
+.lv b{display:block;font-size:.72rem;opacity:.9;font-weight:600}
+.lv span{display:block;font-size:.9rem;font-weight:700;line-height:1.25;margin-top:2px}
+.lv small{display:block;font-size:.68rem;opacity:.85;margin-top:3px}
+.lv.sel{background:#fff;color:#c24d23;border-color:#fff}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:16px 0;
+ box-shadow:0 2px 10px rgba(35,32,28,.04)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;
+ padding:10px 14px;font-size:.88rem;font-weight:600;cursor:pointer;min-height:44px;
+ display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn:active{transform:scale(.97)}
+.btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.blue{background:var(--blue-soft);border-color:#cfe2f0;color:var(--blue)}
+label.speed{font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:8px;width:100%;margin-top:8px}
+input[type=range]{flex:1;accent-color:var(--accent)}
+input[type=search]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);font-size:1rem;background:#fff;color:var(--ink)}
+h2.cat{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:1.02rem;margin:24px 0 8px;padding:0 4px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 12px 12px 14px;
+ margin:8px 0;display:flex;gap:10px;align-items:flex-start}
+.item.done{background:#f4faf5;border-color:#cfe6d6}
+.num{flex:0 0 30px;height:28px;border-radius:8px;background:var(--accent-soft);color:var(--accent);
+ font-size:.72rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:3px}
+.txt{flex:1;min-width:0}
+.en{font-size:1.06rem;font-weight:600;letter-spacing:-.005em}
+.ar{font-size:.98rem;color:var(--muted);margin-top:3px;direction:rtl;text-align:right;
+ font-family:"Geeza Pro","Noto Naskh Arabic",Tahoma,serif}
+.hide-ar .ar{display:none}
+.acts{display:flex;flex-direction:column;gap:6px}
+.icon{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;
+ display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.icon.speak{background:var(--accent);border-color:var(--accent)}
+.icon.speak svg{fill:#fff}
+.icon.tick svg{fill:#c9c1b8}
+.item.done .icon.tick svg{fill:var(--green)}
+.item.speaking{box-shadow:0 0 0 3px var(--accent-soft);border-color:var(--accent)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);
+ padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center}
+.bar .btn{flex:1;justify-content:center;max-width:200px}
+.note{font-size:.82rem;color:var(--muted);padding:6px 4px 0}
+.prog{height:8px;background:#f0e7da;border-radius:99px;overflow:hidden;margin:10px 0 2px}
+.prog i{display:block;height:100%;background:var(--green);width:0}
+.count{font-size:.8rem;color:var(--muted);text-align:center;margin-top:10px}
+footer{padding:16px 6px 10px;font-size:.8rem;color:var(--muted);text-align:center}
+pre#diag{display:none;white-space:pre-wrap;font-size:.8rem;background:#f6f1e9;border:1px solid var(--line);
+ border-radius:12px;padding:10px;margin:8px 0 0;color:#4a443d}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>English Grammar, Grades 1&ndash;6</h1>
+    <p>6 grades &times; 100 rules &amp; examples &middot; tap &#9654; to hear</p>
+  </div>
+  <div class="wrap"><div class="levels" id="levels"></div></div>
+</header>
+
+<div class="wrap">
+  <div class="panel">
+    <div style="font-weight:700;font-size:1.05rem" id="lvTitle"></div>
+    <div class="note" style="padding:2px 0 0" id="lvSub"></div>
+    <div class="prog"><i id="progBar"></i></div>
+    <div class="note" style="padding:2px 0 0" id="progTxt"></div>
+  </div>
+
+  <div class="panel">
+    <input type="search" id="q" placeholder="Search a sentence or a word..." aria-label="Search">
+    <div class="row" style="margin-top:10px">
+      <button class="btn on" id="arBtn">&#127462; Arabic: on</button>
+      <button class="btn blue" id="playAll">&#9654; Play grade</button>
+      <button class="btn" id="stopBtn">&#9632; Stop</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <select id="voiceSel" class="btn" style="flex:1;min-width:150px"></select>
+      <button class="btn blue" id="testBtn">&#128266; Test sound</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn on" id="kidBtn">&#129490; Kid voice: on</button>
+      <button class="btn on" id="usOnly">&#127482;&#127480; US voices only: on</button>
+    </div>
+    <label class="speed">Speed <input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="0.85"><span id="rateVal">0.85&times;</span></label>
+    <label class="speed">Voice age <input type="range" id="pitch" min="1" max="2" step="0.05" value="1.65"><span id="pitchVal">kid</span></label>
+    <div class="note" id="status">American pronunciation. Tap &#128266; Test sound first.</div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn" id="diagBtn">&#128269; Sound check</button>
+      <a class="btn blue" id="openOut" href="https://reemmohisen.github.io/apps/english-grammar/" target="_blank" rel="noopener">&#8599; Open in browser</a>
+    </div>
+    <pre id="diag"></pre>
+  </div>
+
+  <div id="list"></div>
+  <div class="count" id="count"></div>
+  <footer>Tap the circle to mark a sentence learned. Marks stay on this device. Works offline.</footer>
+</div>
+
+<div class="bar">
+  <button class="btn blue" id="prevLv">&#8592; Grade</button>
+  <button class="btn on" id="playView">&#9654; Play what I see</button>
+  <button class="btn blue" id="nextLv">Grade &#8594;</button>
+</div>
+
+<script>
+const LEVELS=[{"title":"First Grammar","subtitle":"Grade 1 — nouns, verbs, adjectives, capitals, a/an/the","cats":[["What is a sentence","&#128209;",[["A sentence tells a complete idea.","الجملة تعبر عن فكرة كاملة."],["It begins with a capital letter.","تبدأ بحرف كبير."],["It ends with a punctuation mark.","تنتهي بعلامة ترقيم."],["The cat sleeps. That is a sentence.","The cat sleeps. هذه جملة."],["The big cat. That is not a sentence.","The big cat. هذه ليست جملة."],["A sentence needs a naming part.","الجملة تحتاج جزءاً يسمي."],["A sentence needs an action part.","الجملة تحتاج جزءاً للحركة."],["Is this a sentence or not?","هل هذه جملة أم لا؟"],["Make it into a full sentence.","اجعلها جملة كاملة."],["Read it aloud and listen.","اقرأها بصوت عالٍ واستمع."]]],["Nouns","&#127968;",[["A noun names a person.","الاسم يسمي شخصاً."],["A noun names a place.","الاسم يسمي مكاناً."],["A noun names a thing.","الاسم يسمي شيئاً."],["A noun names an animal.","الاسم يسمي حيواناً."],["Boy, park, ball, dog are nouns.","boy و park و ball و dog أسماء."],["Find the noun in this sentence.","اجد الاسم في هذه الجملة."],["Names of people are special nouns.","أسماء الناس أسماء خاصة."],["Special nouns begin with a capital.","الأسماء الخاصة تبدأ بحرف كبير."],["Sara, Damascus and Monday are special.","سارة ودمشق والاثنين أسماء خاصة."],["Circle all the nouns you see.","ضع دائرة حول كل الأسماء التي ترى."]]],["One and many","&#128290;",[["One book, two books.","كتاب واحد، كتابان."],["Add s to make it plural.","أضف s لتجعلها جمعاً."],["Plural means more than one.","الجمع يعني أكثر من واحد."],["One bus, two buses.","باص واحد، باصان."],["Add es after s, x, ch and sh.","أضف es بعد s و x و ch و sh."],["One baby, two babies.","طفل واحد، طفلان."],["Change y to i and add es.","حوّل y إلى i وأضف es."],["One man, two men.","رجل واحد، رجلان."],["Some plurals are irregular.","بعض الجموع شاذة."],["Child becomes children.","child تصبح children."]]],["Verbs","&#127939;",[["A verb shows an action.","الفعل يُظهر حركة."],["Jump, read, sing and eat are verbs.","jump و read و sing و eat أفعال."],["What is she doing?","ماذا تفعل؟"],["She is reading a book.","هي تقرأ كتاباً."],["Every sentence needs a verb.","كل جملة تحتاج فعلاً."],["I play. He plays.","أنا ألعب. هو يلعب."],["Add s for he, she and it.","أضف s لـ he و she و it."],["Some verbs show no action.","بعض الأفعال لا تُظهر حركة."],["Am, is and are are being verbs.","am و is و are أفعال كينونة."],["I am happy. She is tall.","أنا سعيد. هي طويلة."]]],["Adjectives","&#127912;",[["An adjective describes something.","الصفة تصف شيئاً."],["It tells what kind.","تخبر أي نوع."],["A red ball, a soft bed.","كرة حمراء، سرير ناعم."],["It can tell how many.","يمكن أن تخبر كم العدد."],["Three cats, many birds.","ثلاث قطط، طيور كثيرة."],["Adjectives come before the noun.","الصفات تأتي قبل الاسم."],["The big dog barked.","الكلب الكبير نبح."],["They can come after is or are.","يمكن أن تأتي بعد is أو are."],["The dog is big.","الكلب كبير."],["Add an adjective to this sentence.","أضف صفة إلى هذه الجملة."]]],["A, an and the","&#97;",[["Use a before a consonant sound.","استخدم a قبل صوت ساكن."],["A book, a cat, a tree.","a book, a cat, a tree."],["Use an before a vowel sound.","استخدم an قبل صوت متحرك."],["An apple, an egg, an orange.","an apple, an egg, an orange."],["Use the for something specific.","استخدم the لشيء محدد."],["The sun, the moon, the teacher.","the sun, the moon, the teacher."],["I see a dog. The dog is brown.","أرى كلباً. الكلب بني."],["First a, then the.","أولاً a، ثم the."],["Choose a or an for each word.","اختر a أو an لكل كلمة."],["Do not use a with plurals.","لا تستخدم a مع الجموع."]]],["Pronouns","&#128100;",[["A pronoun replaces a noun.","الضمير يستبدل الاسم."],["I am a student.","أنا طالب."],["You are my friend.","أنت صديقي."],["He is my brother.","هو أخي."],["She is my sister.","هي أختي."],["It is my book.","إنه كتابي."],["We are in grade one.","نحن في الصف الأول."],["They are my classmates.","هم رفاق صفي."],["Sara is late. She is late.","سارة متأخرة. هي متأخرة."],["Replace the noun with a pronoun.","استبدل الاسم بضمير."]]],["Capital letters","&#65;",[["Start every sentence with a capital.","ابدأ كل جملة بحرف كبير."],["The word I is always a capital.","كلمة I دائماً حرف كبير."],["People's names need capitals.","أسماء الناس تحتاج حروفاً كبيرة."],["Cities and countries need capitals.","المدن والبلاد تحتاج حروفاً كبيرة."],["Days of the week need capitals.","أيام الأسبوع تحتاج حروفاً كبيرة."],["Months need capitals too.","الأشهر تحتاج حروفاً كبيرة أيضاً."],["Monday, Sunday, January, May.","Monday, Sunday, January, May."],["Book titles use capitals.","عناوين الكتب تستخدم حروفاً كبيرة."],["Find the missing capital letter.","اجد الحرف الكبير الناقص."],["Rewrite the sentence correctly.","أعد كتابة الجملة بشكل صحيح."]]],["End marks","&#10067;",[["A telling sentence ends with a period.","الجملة الخبرية تنتهي بنقطة."],["I like school.","أنا أحب المدرسة."],["A question ends with a question mark.","السؤال ينتهي بعلامة استفهام."],["Do you like school?","هل تحب المدرسة؟"],["A strong feeling takes an exclamation mark.","الشعور القوي يأخذ علامة تعجب."],["I love it!","أنا أحبه!"],["A command tells someone to do something.","الأمر يطلب من أحد أن يفعل شيئاً."],["Close the door, please.","أغلق الباب، من فضلك."],["Choose the correct end mark.","اختر علامة النهاية الصحيحة."],["Every sentence needs one.","كل جملة تحتاج واحدة."]]],["Where things are","&#128205;",[["In, on, under, over.","في، على، تحت، فوق."],["The book is on the table.","الكتاب على الطاولة."],["The cat is under the chair.","القط تحت الكرسي."],["The pen is in my bag.","القلم في حقيبتي."],["The bird is over the tree.","الطائر فوق الشجرة."],["Next to, behind, in front of.","بجانب، خلف، أمام."],["I sit next to Omar.","أجلس بجانب عمر."],["The ball is behind the door.","الكرة خلف الباب."],["These words are prepositions.","هذه الكلمات حروف جر."],["They tell us where.","تخبرنا أين."]]]]},{"title":"Building Grammar","subtitle":"Grade 2 — tenses, pronouns, contractions, commas, possessives","cats":[["Present tense","&#9200;",[["The present tense is about now.","المضارع يتعلق بالآن."],["I walk to school every day.","أمشي إلى المدرسة كل يوم."],["He walks to school every day.","هو يمشي إلى المدرسة كل يوم."],["Add s or es for he, she and it.","أضف s أو es لـ he و she و it."],["He goes. She watches. It flies.","he goes. she watches. it flies."],["I do not like it.","أنا لا أحبه."],["He does not like it.","هو لا يحبه."],["Do you like it?","هل تحبه؟"],["Does she like it?","هل هي تحبه؟"],["Use do with I, you, we and they.","استخدم do مع I و you و we و they."]]],["Past tense","&#9203;",[["The past tense is about before.","الماضي يتعلق بما قبل."],["Add ed to most verbs.","أضف ed لمعظم الأفعال."],["Play becomes played.","play تصبح played."],["Stop becomes stopped.","stop تصبح stopped."],["Double the last letter sometimes.","ضاعف الحرف الأخير أحياناً."],["Study becomes studied.","study تصبح studied."],["Irregular verbs change completely.","الأفعال الشاذة تتغير تماماً."],["Go, went. Eat, ate. See, saw.","go, went. eat, ate. see, saw."],["I did not go yesterday.","لم أذهب أمس."],["Did you go yesterday?","هل ذهبت أمس؟"]]],["Future tense","&#10145;",[["The future tense is about later.","المستقبل يتعلق بما بعد."],["Use will before the verb.","استخدم will قبل الفعل."],["I will visit my grandma.","سأزور جدتي."],["She will come tomorrow.","هي ستأتي غداً."],["We will not be late.","لن نتأخر."],["Will you help me?","هل ستساعدني؟"],["Going to also shows the future.","going to تُظهر المستقبل أيضاً."],["I am going to study tonight.","سأدرس هذه الليلة."],["Use will for a promise.","استخدم will للوعد."],["Use going to for a plan.","استخدم going to للخطة."]]],["Be verbs","&#61;",[["I am, you are, he is.","I am, you are, he is."],["We are, they are.","we are, they are."],["Was and were are the past.","was و were هما الماضي."],["I was at home.","كنت في البيت."],["They were at school.","كانوا في المدرسة."],["Use was for I, he, she and it.","استخدم was لـ I و he و she و it."],["Use were for you, we and they.","استخدم were لـ you و we و they."],["Is she your sister?","هل هي أختك؟"],["There is one book.","هناك كتاب واحد."],["There are many books.","هناك كتب كثيرة."]]],["Object pronouns","&#128100;",[["Me, you, him, her, it, us, them.","me, you, him, her, it, us, them."],["Give the book to me.","أعطني الكتاب."],["I saw him yesterday.","رأيته أمس."],["She helped us.","هي ساعدتنا."],["Tell them the news.","أخبرهم الخبر."],["Subject pronouns come first.","ضمائر الفاعل تأتي أولاً."],["Object pronouns come after the verb.","ضمائر المفعول تأتي بعد الفعل."],["He called her.","هو اتصل بها."],["Not him called she.","ليس him called she."],["Choose the correct pronoun.","اختر الضمير الصحيح."]]],["Possessives","&#39;",[["My, your, his, her, our, their.","my, your, his, her, our, their."],["This is my pencil.","هذا قلمي."],["That is her bag.","تلك حقيبتها."],["Add apostrophe s to a name.","أضف فاصلة عليا و s للاسم."],["Sara's book is new.","كتاب سارة جديد."],["The dog's tail is long.","ذيل الكلب طويل."],["For plurals, add s apostrophe.","للجموع، أضف s وفاصلة عليا."],["The students' desks are clean.","طاولات الطلاب نظيفة."],["Its shows ownership.","its تُظهر الملكية."],["It's means it is.","it's تعني it is."]]],["Contractions","&#39;",[["A contraction shortens two words.","الاختصار يقصّر كلمتين."],["I am becomes I'm.","I am تصبح I'm."],["You are becomes you're.","you are تصبح you're."],["He is becomes he's.","he is تصبح he's."],["Do not becomes don't.","do not تصبح don't."],["Does not becomes doesn't.","does not تصبح doesn't."],["Did not becomes didn't.","did not تصبح didn't."],["Cannot becomes can't.","cannot تصبح can't."],["Will not becomes won't.","will not تصبح won't."],["The apostrophe replaces the letters.","الفاصلة العليا تحل محل الحروف."]]],["Joining words","&#128279;",[["And joins two similar ideas.","and تربط فكرتين متشابهتين."],["I like tea and coffee.","أحب الشاي والقهوة."],["But shows a difference.","but تُظهر اختلافاً."],["I am tired but happy.","أنا متعب لكن سعيد."],["Or gives a choice.","or تعطي خياراً."],["Do you want tea or juice?","هل تريد شاياً أم عصيراً؟"],["So shows a result.","so تُظهر نتيجة."],["It was cold, so I wore a coat.","كان الجو بارداً، لذلك لبست معطفاً."],["Because gives a reason.","because تعطي سبباً."],["I stayed home because I was sick.","بقيت في البيت لأني كنت مريضاً."]]],["Commas","&#44;",[["Use commas between list items.","استخدم الفواصل بين عناصر القائمة."],["I bought milk, bread and eggs.","اشتريت حليباً وخبزاً وبيضاً."],["Use a comma after yes or no.","استخدم فاصلة بعد yes أو no."],["Yes, I can help you.","نعم، أستطيع أن أساعدك."],["Use a comma when you name someone.","استخدم فاصلة عندما تنادي أحداً."],["Omar, come here please.","عمر، تعال هنا من فضلك."],["Use a comma in a date.","استخدم فاصلة في التاريخ."],["Use a comma between city and country.","استخدم فاصلة بين المدينة والبلد."],["Use a comma after a greeting.","استخدم فاصلة بعد التحية."],["A comma is a short pause.","الفاصلة توقف قصير."]]],["Describing more","&#127912;",[["Add er to compare two things.","أضف er لمقارنة شيئين."],["Taller, bigger, faster.","أطول، أكبر، أسرع."],["He is taller than me.","هو أطول مني."],["Add est for the most.","أضف est للأكثر."],["Tallest, biggest, fastest.","الأطول، الأكبر، الأسرع."],["She is the fastest in class.","هي الأسرع في الصف."],["Use than when comparing two.","استخدم than عند مقارنة اثنين."],["Use the before the est form.","استخدم the قبل صيغة est."],["Good becomes better and best.","good تصبح better و best."],["Bad becomes worse and worst.","bad تصبح worse و worst."]]]]},{"title":"Parts of Speech","subtitle":"Grade 3 — adverbs, agreement, sentence types, quotation marks","cats":[["The eight parts of speech","&#128218;",[["There are eight parts of speech.","هناك ثمانية أقسام للكلام."],["Noun, pronoun, verb, adjective.","الاسم، الضمير، الفعل، الصفة."],["Adverb, preposition, conjunction, interjection.","الحال، حرف الجر، حرف العطف، التعجب."],["Every word has a job in the sentence.","كل كلمة لها وظيفة في الجملة."],["The same word can change jobs.","الكلمة نفسها يمكن أن تغير وظيفتها."],["Play can be a noun or a verb.","play يمكن أن تكون اسماً أو فعلاً."],["We watched a play.","شاهدنا مسرحية."],["We play together.","نلعب معاً."],["Look at how the word is used.","انظر إلى كيفية استخدام الكلمة."],["Label each word in this sentence.","صنّف كل كلمة في هذه الجملة."]]],["Adverbs","&#127939;",[["An adverb describes a verb.","الحال يصف الفعل."],["It tells how, when or where.","يخبر كيف أو متى أو أين."],["He ran quickly.","هو ركض بسرعة."],["She spoke softly.","هي تكلمت بهدوء."],["Many adverbs end in ly.","أحوال كثيرة تنتهي بـ ly."],["Slow becomes slowly.","slow تصبح slowly."],["Now, later, yesterday tell when.","now و later و yesterday تخبر متى."],["Here, there, outside tell where.","here و there و outside تخبر أين."],["Adverbs can describe adjectives too.","الأحوال يمكن أن تصف الصفات أيضاً."],["It is very cold today.","الجو بارد جداً اليوم."]]],["Subject-verb agreement","&#9878;",[["The subject and verb must match.","الفاعل والفعل يجب أن يتطابقا."],["One boy runs. Two boys run.","صبي واحد يركض. صبيان يركضان."],["The book is here.","الكتاب هنا."],["The books are here.","الكتب هنا."],["Everyone is a singular word.","everyone كلمة مفردة."],["Everyone is ready.","الجميع مستعد."],["Each student has a pencil.","كل طالب لديه قلم."],["My friend and I are going.","صديقي وأنا سنذهب."],["Find and fix the agreement error.","اجد وأصلح خطأ التوافق."],["Read it aloud to check.","اقرأها بصوت عالٍ للتحقق."]]],["Four kinds of sentences","&#10067;",[["A statement gives information.","الجملة الخبرية تعطي معلومة."],["It ends with a period.","تنتهي بنقطة."],["A question asks something.","السؤال يسأل شيئاً."],["It ends with a question mark.","ينتهي بعلامة استفهام."],["A command tells you to do something.","الأمر يطلب منك أن تفعل شيئاً."],["Sit down, please.","اجلس، من فضلك."],["An exclamation shows strong feeling.","التعجب يُظهر شعوراً قوياً."],["What a beautiful day!","يا له من يوم جميل!"],["Name the kind of sentence.","سمِّ نوع الجملة."],["Change the statement into a question.","حوّل الجملة الخبرية إلى سؤال."]]],["Subject & predicate","&#128209;",[["The subject is who or what.","الفاعل هو من أو ما."],["The predicate tells what happens.","الخبر يخبر بما يحدث."],["My little brother broke the glass.","أخي الصغير كسر الكأس."],["My little brother is the subject.","my little brother هو الفاعل."],["Broke the glass is the predicate.","broke the glass هو الخبر."],["A compound subject has two subjects.","الفاعل المركب فيه فاعلان."],["Omar and Sara came late.","عمر وسارة جاءا متأخرين."],["A compound predicate has two verbs.","الخبر المركب فيه فعلان."],["She sang and danced.","هي غنت ورقصت."],["Draw a line between the two parts.","ارسم خطاً بين الجزأين."]]],["Verb tenses review","&#9203;",[["Present: I study English.","المضارع: أدرس الإنجليزية."],["Past: I studied English.","الماضي: درست الإنجليزية."],["Future: I will study English.","المستقبل: سأدرس الإنجليزية."],["Keep one tense in a paragraph.","أبقِ زمناً واحداً في الفقرة."],["Irregular past: bring, brought.","الماضي الشاذ: bring, brought."],["Teach, taught. Buy, bought.","teach, taught. buy, bought."],["Write, wrote. Take, took.","write, wrote. take, took."],["Make a list of irregular verbs.","اصنع قائمة بالأفعال الشاذة."],["Practice them every day.","تدرب عليها كل يوم."],["Change the sentence to the past.","حوّل الجملة إلى الماضي."]]],["Possessives & plurals","&#39;",[["Plural means more than one.","الجمع يعني أكثر من واحد."],["Possessive means belonging to.","الملكية تعني الانتماء إلى."],["Two dogs: plural, no apostrophe.","two dogs: جمع، بلا فاصلة عليا."],["The dog's bone: one dog owns it.","the dog's bone: كلب واحد يملكه."],["The dogs' bones: many dogs own them.","the dogs' bones: كلاب كثيرة تملكها."],["Never use an apostrophe for a simple plural.","لا تستخدم فاصلة عليا للجمع البسيط."],["Irregular plural: children's toys.","جمع شاذ: children's toys."],["Add apostrophe s after children.","أضف فاصلة عليا و s بعد children."],["Whose book is this?","لمن هذا الكتاب؟"],["It is Omar's.","إنه لعمر."]]],["Quotation marks","&#34;",[["Quotation marks show someone's words.","علامات التنصيص تُظهر كلام أحد."],["She said, 'I am ready.'","قالت: 'أنا مستعدة.'"],["Put a comma before the quote.","ضع فاصلة قبل الاقتباس."],["Start the quote with a capital letter.","ابدأ الاقتباس بحرف كبير."],["End punctuation goes inside.","علامة النهاية تذهب في الداخل."],["'Come here,' he said.","'تعال هنا،' قال."],["Use a comma if the quote comes first.","استخدم فاصلة إذا جاء الاقتباس أولاً."],["Quotation marks also mark titles of stories.","علامات التنصيص تحدد أيضاً عناوين القصص."],["New speaker, new paragraph.","متكلم جديد، فقرة جديدة."],["Punctuate this dialogue correctly.","رقّم هذا الحوار بشكل صحيح."]]],["Comparing","&#9878;",[["Use er to compare two things.","استخدم er لمقارنة شيئين."],["Use est for three or more.","استخدم est لثلاثة أو أكثر."],["Short words take er and est.","الكلمات القصيرة تأخذ er و est."],["Long words take more and most.","الكلمات الطويلة تأخذ more و most."],["More beautiful, most beautiful.","أكثر جمالاً، الأجمل."],["Never say more taller.","لا تقل أبداً more taller."],["Good, better, best.","good, better, best."],["Bad, worse, worst.","bad, worse, worst."],["Little, less, least.","little, less, least."],["Many, more, most.","many, more, most."]]],["Prepositions","&#128205;",[["A preposition shows a relationship.","حرف الجر يُظهر علاقة."],["In, on, at, to, from, with.","in, on, at, to, from, with."],["Use in for a month or year.","استخدم in للشهر أو السنة."],["In May, in 2026.","in May, in 2026."],["Use on for a day or date.","استخدم on لليوم أو التاريخ."],["On Monday, on May 5.","on Monday, on May 5."],["Use at for a time.","استخدم at للوقت."],["At three o'clock, at night.","at three o'clock, at night."],["A prepositional phrase adds detail.","العبارة الجارة تضيف تفصيلاً."],["The cat under the table is mine.","القط تحت الطاولة لي."]]]]},{"title":"Sentences & Modals","subtitle":"Grade 4 — progressive tenses, modals, clauses, homophones","cats":[["Progressive tenses","&#9201;",[["Present progressive: I am working.","المضارع المستمر: أنا أعمل الآن."],["Use am, is or are plus ing.","استخدم am أو is أو are زائد ing."],["She is writing a letter.","هي تكتب رسالة."],["They are playing outside.","هم يلعبون في الخارج."],["It is for something happening now.","هو لشيء يحدث الآن."],["Past progressive: I was working.","الماضي المستمر: كنت أعمل."],["He was sleeping when I called.","كان نائماً عندما اتصلت."],["Future progressive: I will be working.","المستقبل المستمر: سأكون أعمل."],["Some verbs do not take ing.","بعض الأفعال لا تأخذ ing."],["We say I know, not I am knowing.","نقول I know، لا I am knowing."]]],["Modal verbs","&#128273;",[["Can shows ability.","can تُظهر القدرة."],["I can swim very well.","أستطيع أن أسبح جيداً."],["Could is the past of can.","could هي ماضي can."],["Must shows strong necessity.","must تُظهر ضرورة قوية."],["You must wear a seat belt.","يجب أن تلبس حزام الأمان."],["Should gives advice.","should تعطي نصيحة."],["You should study tonight.","يجب أن تدرس هذه الليلة."],["May and might show possibility.","may و might تُظهران الاحتمال."],["It might rain later.","قد تمطر لاحقاً."],["After a modal, use the base verb.","بعد الفعل المساعد، استخدم المصدر."]]],["Compound sentences","&#128279;",[["A simple sentence has one clause.","الجملة البسيطة فيها عبارة واحدة."],["A compound sentence has two.","الجملة المركبة فيها عبارتان."],["Join them with and, but, or so.","اربطهما بـ and أو but أو so."],["Use a comma before the joining word.","استخدم فاصلة قبل كلمة الربط."],["I was tired, so I went to bed.","كنت متعباً، لذلك نمت."],["Each part can stand alone.","كل جزء يستطيع أن يقف وحده."],["A semicolon can join them too.","الفاصلة المنقوطة تستطيع أن تربطهما أيضاً."],["Combine these two sentences.","ادمج هاتين الجملتين."],["Do not use too many ands.","لا تستخدم and كثيراً."],["Vary how you join your ideas.","نوّع طريقة ربط أفكارك."]]],["Complex sentences","&#128209;",[["A complex sentence has a dependent clause.","الجملة المعقدة فيها عبارة تابعة."],["Because, although, when, if, while.","because, although, when, if, while."],["When the bell rang, we left.","عندما رن الجرس، خرجنا."],["Use a comma if it starts the sentence.","استخدم فاصلة إذا بدأت الجملة."],["We left when the bell rang.","خرجنا عندما رن الجرس."],["No comma is needed at the end.","لا حاجة لفاصلة في النهاية."],["Although it rained, we played.","رغم أنها أمطرت، لعبنا."],["The dependent clause cannot stand alone.","العبارة التابعة لا تستطيع أن تقف وحدها."],["Add a main clause to finish it.","أضف عبارة رئيسية لتكملها."],["Complex sentences show relationships.","الجمل المعقدة تُظهر العلاقات."]]],["Fragments & run-ons","&#9888;",[["A fragment is an incomplete sentence.","الجملة الناقصة جملة غير كاملة."],["Running down the hill.","running down the hill."],["It is missing a subject.","تفتقد فاعلاً."],["A run-on has no punctuation between clauses.","الجملة المتصلة بلا ترقيم بين العبارات."],["I like pizza I eat it often.","I like pizza I eat it often."],["Separate them with a period.","افصلهما بنقطة."],["Or join them with a conjunction.","أو اربطهما بحرف عطف."],["A comma alone is a comma splice.","الفاصلة وحدها تُسمى وصل الفاصلة."],["Correct the sentence below.","صحح الجملة أدناه."],["Read your writing aloud to catch them.","اقرأ كتابتك بصوت عالٍ لتلتقطها."]]],["Relative pronouns","&#128279;",[["Who, whom, whose, which, that.","who, whom, whose, which, that."],["Use who for people.","استخدم who للناس."],["The boy who called is my cousin.","الصبي الذي اتصل هو ابن عمي."],["Use which for things.","استخدم which للأشياء."],["The book, which I read, was long.","الكتاب، الذي قرأته، كان طويلاً."],["Use whose to show ownership.","استخدم whose لتُظهر الملكية."],["The girl whose bag is red.","البنت التي حقيبتها حمراء."],["Use where for places.","استخدم where للأماكن."],["The city where I was born.","المدينة التي وُلدت فيها."],["These add information to a noun.","هذه تضيف معلومات للاسم."]]],["Commas in detail","&#44;",[["Use commas in a series of three or more.","استخدم الفواصل في سلسلة من ثلاثة أو أكثر."],["Use a comma after an introductory phrase.","استخدم فاصلة بعد عبارة استهلالية."],["After the game, we ate dinner.","بعد المباراة، تعشّينا."],["Use commas around extra information.","استخدم الفواصل حول المعلومات الإضافية."],["My brother, who is ten, plays football.","أخي، الذي عمره عشر سنوات، يلعب كرة القدم."],["Use a comma before a quotation.","استخدم فاصلة قبل الاقتباس."],["Use a comma in a compound sentence.","استخدم فاصلة في الجملة المركبة."],["Do not put a comma between subject and verb.","لا تضع فاصلة بين الفاعل والفعل."],["Too many commas confuse the reader.","الفواصل الكثيرة تحير القارئ."],["Read it aloud to hear the pauses.","اقرأها بصوت عالٍ لتسمع التوقفات."]]],["Adjective order & adverbs","&#127912;",[["Adjectives follow a usual order.","الصفات تتبع ترتيباً معتاداً."],["Opinion, size, age, color, origin.","الرأي، الحجم، العمر، اللون، الأصل."],["A beautiful big old brown table.","طاولة بنية قديمة كبيرة جميلة."],["We do not say a brown big table.","لا نقول a brown big table."],["Adverbs of frequency: always, often, never.","أحوال التكرار: always, often, never."],["They come before the main verb.","تأتي قبل الفعل الرئيسي."],["I always eat breakfast.","أنا دائماً أتناول الفطور."],["But after the verb be.","لكن بعد الفعل be."],["She is always late.","هي دائماً متأخرة."],["Put the adverb in the right place.","ضع الحال في المكان الصحيح."]]],["Homophones","&#128266;",[["Homophones sound the same but differ.","الكلمات المتجانسة تتشابه صوتاً وتختلف معنى."],["There, their and they're.","there, their, they're."],["There shows a place.","there تُظهر مكاناً."],["Their shows ownership.","their تُظهر ملكية."],["They're means they are.","they're تعني they are."],["Your and you're.","your و you're."],["Its and it's.","its و it's."],["To, too and two.","to, too, two."],["Too means also or very.","too تعني أيضاً أو جداً."],["Choose the correct homophone.","اختر الكلمة المتجانسة الصحيحة."]]],["Negatives & questions","&#10060;",[["Do not use two negatives together.","لا تستخدم نفيين معاً."],["I do not have any money.","ليس لديّ أي نقود."],["Not: I do not have no money.","ليس: I do not have no money."],["Hardly and barely are negative words.","hardly و barely كلمتان منفيتان."],["Make a question with do or does.","اصنع سؤالاً بـ do أو does."],["Where does she live?","أين تسكن؟"],["Use did for the past.","استخدم did للماضي."],["What did you say?","ماذا قلت؟"],["A tag question checks information.","السؤال الذيلي يتحقق من المعلومة."],["You are coming, aren't you?","أنت قادم، أليس كذلك؟"]]]]},{"title":"Perfect Tenses & Clauses","subtitle":"Grade 5 — perfect tenses, conditionals, reported speech, punctuation","cats":[["Present perfect","&#9203;",[["Present perfect: have or has plus third form.","المضارع التام: have أو has زائد التصريف الثالث."],["I have finished my homework.","لقد أنهيت واجبي."],["She has gone to school.","هي ذهبت إلى المدرسة."],["It links the past with now.","يربط الماضي بالآن."],["Use for with a period of time.","استخدم for مع فترة زمنية."],["I have lived here for ten years.","أسكن هنا منذ عشر سنوات."],["Use since with a starting point.","استخدم since مع نقطة بداية."],["I have known him since 2020.","أعرفه منذ ٢٠٢٠."],["Have you ever been to Egypt?","هل زرت مصر يوماً؟"],["I have never tried it.","لم أجربه أبداً."]]],["Past & future perfect","&#9201;",[["Past perfect: had plus third form.","الماضي التام: had زائد التصريف الثالث."],["I had eaten before he arrived.","كنت قد أكلت قبل أن يصل."],["It shows which action came first.","يُظهر أي فعل جاء أولاً."],["The train had left when we got there.","القطار كان قد رحل عندما وصلنا."],["Future perfect: will have plus third form.","المستقبل التام: will have زائد التصريف الثالث."],["By June I will have finished the course.","بحلول حزيران سأكون أنهيت الدورة."],["Perfect continuous adds been plus ing.","التام المستمر يضيف been زائد ing."],["I have been waiting for an hour.","أنا أنتظر منذ ساعة."],["She had been studying all night.","كانت تدرس الليل كله."],["Choose the tense that fits the time.","اختر الزمن الذي يناسب الوقت."]]],["Clauses","&#128209;",[["A main clause can stand alone.","العبارة الرئيسية تستطيع أن تقف وحدها."],["A subordinate clause cannot.","العبارة الثانوية لا تستطيع."],["A noun clause acts like a noun.","العبارة الاسمية تعمل مثل الاسم."],["What he said was true.","ما قاله كان صحيحاً."],["An adjective clause describes a noun.","العبارة الوصفية تصف الاسم."],["The man who helped me was kind.","الرجل الذي ساعدني كان لطيفاً."],["An adverb clause tells when or why.","العبارة الحالية تخبر متى أو لماذا."],["We left because it was late.","خرجنا لأن الوقت كان متأخراً."],["Identify the kind of clause.","حدد نوع العبارة."],["Clauses make writing more mature.","العبارات تجعل الكتابة أكثر نضجاً."]]],["Conditionals","&#128161;",[["A conditional uses if.","الشرط يستخدم if."],["Zero conditional states a fact.","الشرط الصفري يذكر حقيقة."],["If you heat water, it boils.","إذا سخّنت الماء، يغلي."],["First conditional is a real possibility.","الشرط الأول احتمال حقيقي."],["If it rains, I will stay home.","إذا أمطرت، سأبقى في البيت."],["Use will in the second part.","استخدم will في الجزء الثاني."],["Second conditional is unreal.","الشرط الثاني غير حقيقي."],["If I were rich, I would travel.","لو كنت غنياً، لسافرت."],["Use were with I in this case.","استخدم were مع I في هذه الحالة."],["Use a comma if the if comes first.","استخدم فاصلة إذا جاءت if أولاً."]]],["Reported speech","&#128172;",[["Direct speech uses the exact words.","الكلام المباشر يستخدم الكلمات الحقيقية."],["She said, 'I am tired.'","قالت: 'أنا متعبة.'"],["Reported speech tells what was said.","الكلام غير المباشر يخبر بما قيل."],["She said that she was tired.","قالت إنها كانت متعبة."],["The tense moves back one step.","الزمن يتراجع خطوة واحدة."],["Am becomes was. Will becomes would.","am تصبح was. will تصبح would."],["Today becomes that day.","today تصبح that day."],["Here becomes there.","here تصبح there."],["He asked if I was ready.","سأل إذا كنت مستعداً."],["No quotation marks are needed.","لا حاجة لعلامات تنصيص."]]],["Pronoun case","&#128100;",[["Subject pronouns do the action.","ضمائر الفاعل تقوم بالفعل."],["Object pronouns receive the action.","ضمائر المفعول تتلقى الفعل."],["He and I went to the market.","هو وأنا ذهبنا إلى السوق."],["She gave it to him and me.","هي أعطته له ولي."],["Between you and me is correct.","between you and me صحيحة."],["Remove the other person to test it.","احذف الشخص الآخر لتختبرها."],["Who is a subject; whom is an object.","who فاعل؛ whom مفعول."],["Who called you?","من اتصل بك؟"],["Whom did you call?","بمن اتصلت؟"],["Myself is only used for emphasis.","myself تُستخدم للتوكيد فقط."]]],["Punctuation","&#59;",[["A semicolon joins two related sentences.","الفاصلة المنقوطة تربط جملتين مرتبطتين."],["It was late; we went home.","كان الوقت متأخراً؛ عدنا إلى البيت."],["A colon introduces a list or explanation.","النقطتان تقدمان قائمة أو شرحاً."],["I need three things: a pen, paper and ink.","أحتاج ثلاثة أشياء: قلماً وورقاً وحبراً."],["Parentheses add extra information.","الأقواس تضيف معلومات إضافية."],["A dash adds emphasis.","الشرطة تضيف توكيداً."],["A hyphen joins two words.","الوصلة تربط كلمتين."],["A well-known writer.","كاتب معروف جيداً."],["Use italics or quotes for titles.","استخدم المائل أو التنصيص للعناوين."],["Punctuation guides the reader's voice.","الترقيم يوجه صوت القارئ."]]],["Voice & gerunds","&#128260;",[["Active voice: the subject acts.","المبني للمعلوم: الفاعل يقوم بالفعل."],["The chef cooked the meal.","الطباخ طبخ الوجبة."],["Passive voice: the subject receives.","المبني للمجهول: الفاعل يتلقى."],["The meal was cooked by the chef.","الوجبة طُبخت من قبل الطباخ."],["Use be plus the third form.","استخدم be زائد التصريف الثالث."],["A gerund is a verb used as a noun.","المصدر الفعلي فعل مستخدم كاسم."],["Swimming is good exercise.","السباحة تمرين جيد."],["An infinitive is to plus the verb.","المصدر هو to زائد الفعل."],["I want to learn English.","أريد أن أتعلم الإنجليزية."],["Some verbs take ing, others take to.","بعض الأفعال تأخذ ing، وأخرى تأخذ to."]]],["Quantifiers","&#128290;",[["Countable nouns can be counted.","الأسماء المعدودة يمكن عدها."],["Uncountable nouns cannot.","الأسماء غير المعدودة لا يمكن عدها."],["Water, rice and money are uncountable.","water و rice و money غير معدودة."],["Use many with countable nouns.","استخدم many مع الأسماء المعدودة."],["Use much with uncountable nouns.","استخدم much مع غير المعدودة."],["How many books? How much water?","كم كتاباً؟ كم ماءً؟"],["Use few for countable, little for uncountable.","استخدم few للمعدود، little لغير المعدود."],["A lot of works with both.","a lot of تعمل مع الاثنين."],["Some and any are common quantifiers.","some و any محددان شائعان."],["Use any in questions and negatives.","استخدم any في الأسئلة والنفي."]]],["Common errors","&#9888;",[["Affect is a verb; effect is a noun.","affect فعل؛ effect اسم."],["Fewer for countable, less for uncountable.","fewer للمعدود، less لغير المعدود."],["Good is an adjective; well is an adverb.","good صفة؛ well حال."],["Lie means to recline; lay needs an object.","lie تعني يستلقي؛ lay تحتاج مفعولاً."],["Could have, not could of.","could have، لا could of."],["Should have, would have.","should have, would have."],["Than compares; then shows time.","than تقارن؛ then تُظهر الوقت."],["Advice is a noun; advise is a verb.","advice اسم؛ advise فعل."],["Keep your tenses consistent.","أبقِ أزمنتك متسقة."],["Proofread for these errors every time.","دقق على هذه الأخطاء كل مرة."]]]]},{"title":"Advanced Grammar","subtitle":"Grade 6 — all tenses, passive, relative clauses, phrasal verbs","cats":[["Tense review","&#9201;",[["Simple present for habits and facts.","المضارع البسيط للعادات والحقائق."],["Present continuous for right now.","المضارع المستمر للآن."],["Present perfect for past with present link.","المضارع التام لماضٍ متصل بالحاضر."],["Present perfect continuous for duration.","المضارع التام المستمر للمدة."],["Simple past for finished actions.","الماضي البسيط للأفعال المنتهية."],["Past continuous for background actions.","الماضي المستمر للأفعال الخلفية."],["Past perfect for the earlier of two actions.","الماضي التام للأسبق من فعلين."],["Will for future decisions and predictions.","will لقرارات وتوقعات المستقبل."],["Going to for plans and evidence.","going to للخطط والدلائل."],["Choose the tense by the time signal.","اختر الزمن حسب إشارة الوقت."]]],["Passive voice","&#128260;",[["Form the passive with be plus past participle.","شكّل المجهول بـ be زائد التصريف الثالث."],["The letter was written yesterday.","الرسالة كُتبت أمس."],["Use by to name the doer.","استخدم by لتسمي الفاعل."],["Use the passive when the doer is unknown.","استخدم المجهول عندما يكون الفاعل مجهولاً."],["My bike was stolen.","دراجتي سُرقت."],["Use it in scientific and formal writing.","استخدمه في الكتابة العلمية والرسمية."],["The water is heated to 100 degrees.","الماء يُسخن إلى ١٠٠ درجة."],["The passive exists in every tense.","المجهول موجود في كل الأزمنة."],["It has been repaired.","لقد أُصلح."],["Change the sentence to the passive.","حوّل الجملة إلى المجهول."]]],["Relative clauses","&#128279;",[["A defining clause gives essential information.","العبارة المحددة تعطي معلومة أساسية."],["The man who fixed my car is here.","الرجل الذي أصلح سيارتي هنا."],["No commas in a defining clause.","لا فواصل في العبارة المحددة."],["A non-defining clause adds extra detail.","العبارة غير المحددة تضيف تفصيلاً إضافياً."],["My uncle, who lives in Aleppo, called.","عمي، الذي يسكن في حلب، اتصل."],["Use commas around the extra detail.","استخدم فواصل حول التفصيل الإضافي."],["That can replace who or which in defining clauses.","that تستطيع أن تحل مكان who أو which في المحددة."],["Do not use that in non-defining clauses.","لا تستخدم that في غير المحددة."],["You can omit the pronoun as an object.","يمكنك حذف الضمير عندما يكون مفعولاً."],["The book I read was excellent.","الكتاب الذي قرأته كان ممتازاً."]]],["Conditionals & wishes","&#11088;",[["Third conditional is about the unreal past.","الشرط الثالث يتعلق بماضٍ غير حقيقي."],["If I had studied, I would have passed.","لو كنت درست، لكنت نجحت."],["It expresses regret.","يعبر عن الأسف."],["Mixed conditionals combine two times.","الشروط المختلطة تجمع زمنين."],["Wish plus past means a present regret.","wish زائد الماضي تعني أسفاً حاضراً."],["I wish I knew the answer.","أتمنى لو كنت أعرف الجواب."],["Wish plus past perfect is about the past.","wish زائد الماضي التام تتعلق بالماضي."],["I wish I had gone with them.","أتمنى لو كنت ذهبت معهم."],["Unless means if not.","unless تعني إذا لم."],["Unless you hurry, we will be late.","إذا لم تسرع، سنتأخر."]]],["Modals of deduction","&#128269;",[["Must shows strong certainty.","must تُظهر يقيناً قوياً."],["He must be at home; his car is there.","يجب أن يكون في البيت؛ سيارته هناك."],["Can't shows strong impossibility.","can't تُظهر استحالة قوية."],["That can't be true.","لا يمكن أن يكون ذلك صحيحاً."],["Might and may show uncertainty.","might و may تُظهران عدم اليقين."],["She might be sleeping.","قد تكون نائمة."],["Must have plus third form for the past.","must have زائد التصريف الثالث للماضي."],["He must have forgotten.","لا بد أنه نسي."],["Should have shows a missed action.","should have تُظهر فعلاً لم يحدث."],["I should have called you.","كان يجب أن أتصل بك."]]],["Phrasal verbs","&#128279;",[["A phrasal verb is a verb plus a particle.","الفعل المركب فعل زائد حرف."],["Give up means to quit.","give up تعني يستسلم."],["Look after means to take care of.","look after تعني يعتني بـ."],["Put off means to postpone.","put off تعني يؤجل."],["Find out means to discover.","find out تعني يكتشف."],["Turn down means to refuse or lower.","turn down تعني يرفض أو يخفض."],["Get along means to have a good relationship.","get along تعني يتفق."],["Some can be separated by the object.","بعضها يمكن فصله بالمفعول."],["Turn the light off, or turn off the light.","turn the light off أو turn off the light."],["Learn them as whole phrases.","تعلمها كعبارات كاملة."]]],["Participles & reductions","&#9999;",[["A present participle ends in ing.","اسم الفاعل ينتهي بـ ing."],["Running water, a smiling child.","ماء جارٍ، طفل مبتسم."],["A past participle is the third form.","اسم المفعول هو التصريف الثالث."],["A broken window, a written report.","شباك مكسور، تقرير مكتوب."],["A participle phrase can start a sentence.","عبارة اسم الفاعل يمكن أن تبدأ الجملة."],["Walking home, I saw an accident.","وأنا أمشي إلى البيت، رأيت حادثاً."],["Make sure it describes the subject.","تأكد أنها تصف الفاعل."],["A dangling modifier confuses the reader.","الوصف المعلق يحير القارئ."],["Use participles to combine sentences.","استخدم أسماء الفاعل لدمج الجمل."],["This makes writing more concise.","هذا يجعل الكتابة أكثر إيجازاً."]]],["Formal grammar","&#128209;",[["Formal writing avoids contractions.","الكتابة الرسمية تتجنب الاختصارات."],["Write do not instead of don't.","اكتب do not بدلاً من don't."],["Avoid slang in formal writing.","تجنب العامية في الكتابة الرسمية."],["Use precise academic vocabulary.","استخدم مفردات أكاديمية دقيقة."],["Avoid starting with and or but.","تجنب البدء بـ and أو but."],["Use however and therefore instead.","استخدم however و therefore بدلاً منها."],["Keep the subject and verb close together.","أبقِ الفاعل والفعل قريبين."],["Avoid very long sentences.","تجنب الجمل الطويلة جداً."],["Use parallel structure in a list.","استخدم تركيباً متوازياً في القائمة."],["Reading, writing and speaking improve together.","القراءة والكتابة والتحدث تتحسن معاً."]]],["Sentence variety","&#9999;",[["Start with a prepositional phrase.","ابدأ بعبارة جارة."],["After the storm, the sky cleared.","بعد العاصفة، صفت السماء."],["Start with an adverb.","ابدأ بحال."],["Suddenly, everything went quiet.","فجأة، صار كل شيء هادئاً."],["Start with a dependent clause.","ابدأ بعبارة تابعة."],["Use a question for effect.","استخدم سؤالاً للتأثير."],["Mix short and long sentences.","اخلط الجمل القصيرة والطويلة."],["Avoid repeating the same pattern.","تجنب تكرار النمط نفسه."],["Combine choppy sentences smoothly.","ادمج الجمل المتقطعة بسلاسة."],["Rhythm keeps the reader interested.","الإيقاع يبقي القارئ مهتماً."]]],["Editing checklist","&#9989;",[["Check every sentence is complete.","تحقق أن كل جملة كاملة."],["Check subject-verb agreement.","تحقق من توافق الفاعل والفعل."],["Check your verb tenses are consistent.","تحقق أن أزمنة أفعالك متسقة."],["Check pronouns are clear.","تحقق أن الضمائر واضحة."],["Check capital letters and end marks.","تحقق من الحروف الكبيرة وعلامات النهاية."],["Check commas and apostrophes.","تحقق من الفواصل والفواصل العليا."],["Check spelling, especially homophones.","تحقق من الهجاء، خاصة المتجانسات."],["Remove words you do not need.","احذف الكلمات التي لا تحتاجها."],["Read it aloud one last time.","اقرأها بصوت عالٍ مرة أخيرة."],["Then ask someone else to read it.","ثم اطلب من شخص آخر أن يقرأها."]]]]}];
+
+const SPK='<svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 2.2v2.1a7.7 7.7 0 0 1 0 15.4v2.1a9.8 9.8 0 0 0 0-19.6z"/></svg>';
+const TCK='<svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.1 14.6-4-4 1.5-1.5 2.5 2.5 5.2-5.2 1.5 1.5-6.7 6.7z"/></svg>';
+
+let done={};
+try{done=JSON.parse(localStorage.getItem('gramK12')||'{}')}catch(e){done={}}
+function save(){try{localStorage.setItem('gramK12',JSON.stringify(done))}catch(e){}}
+
+let cur=0;
+try{const h=location.hash.replace('#level-','');if(h&&+h>=1&&+h<=10)cur=+h-1;}catch(e){}
+
+const listEl=document.getElementById('list');
+const levelsEl=document.getElementById('levels');
+
+function levelDone(li){
+  let n=0;
+  for(const k in done){ if(k.indexOf('L'+li+'-')===0) n++; }
+  return n;
+}
+function drawLevels(){
+  levelsEl.innerHTML=LEVELS.map((L,i)=>
+    '<button class="lv'+(i===cur?' sel':'')+'" data-lv="'+i+'">'+
+    '<b>Grade '+(i+1)+'</b><span>'+L.title+'</span><small>'+levelDone(i)+'/100 learned</small></button>').join('');
+  const sel=levelsEl.querySelector('.lv.sel');
+  if(sel)sel.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+}
+function render(){
+  const L=LEVELS[cur];
+  document.getElementById('lvTitle').textContent='Level '+(cur+1)+' — '+L.title;
+  document.getElementById('lvSub').textContent=L.subtitle;
+  let n=0,html='';
+  L.cats.forEach((cat,ci)=>{
+    html+='<h2 class="cat"><span>'+cat[1]+' '+cat[0]+'</span>'+
+      '<button class="btn blue" data-cat="'+ci+'">&#9654; Section</button></h2><div class="group" data-g="'+ci+'">';
+    cat[2].forEach(sn=>{
+      n++;
+      const id='L'+cur+'-'+n;
+      html+='<div class="item'+(done[id]?' done':'')+'" id="'+id+'" data-en="'+sn[0].replace(/"/g,'&quot;')+'">'+
+        '<div class="num">'+n+'</div><div class="txt"><div class="en">'+sn[0]+'</div>'+
+        '<div class="ar">'+sn[1]+'</div></div><div class="acts">'+
+        '<button class="icon speak" aria-label="Listen">'+SPK+'</button>'+
+        '<button class="icon tick" aria-label="Mark learned">'+TCK+'</button></div></div>';
+    });
+    html+='</div>';
+  });
+  listEl.innerHTML=html;
+  items=[...document.querySelectorAll('.item')];
+  document.getElementById('q').value='';
+  updateCount(); drawLevels();
+  try{history.replaceState(null,'','#level-'+(cur+1))}catch(e){location.hash='level-'+(cur+1)}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+let items=[];
+function updateCount(){
+  const d=levelDone(cur), all=Object.keys(done).length;
+  document.getElementById('progBar').style.width=d+'%';
+  document.getElementById('progTxt').textContent=d+' of 100 in this level';
+  document.getElementById('count').textContent=all+' of 600 marked as learned';
+}
+function go(i){ if(i<0||i>=LEVELS.length)return; stopAll(); cur=i; render(); }
+levelsEl.addEventListener('click',e=>{const b=e.target.closest('[data-lv]'); if(b)go(+b.dataset.lv);});
+document.getElementById('prevLv').onclick=()=>go(cur-1);
+document.getElementById('nextLv').onclick=()=>go(cur+1);
+window.addEventListener('hashchange',()=>{const h=location.hash.replace('#level-','');if(h&&+h-1!==cur)go(+h-1);});
+
+// ---- speech ----
+const synth=window.speechSynthesis;
+const statusEl=document.getElementById('status');
+const sel=document.getElementById('voiceSel');
+const rate=document.getElementById('rate');
+const pitch=document.getElementById('pitch');
+let voices=[], voice=null, queue=[], qi=0, playing=false, unlocked=false, everSpoke=false;
+let kidOn=true, usOnlyOn=true;
+function setStatus(t){statusEl.innerHTML=t}
+function loadVoices(){
+  if(!synth){sel.innerHTML='<option>Not supported</option>';
+    setStatus('This browser cannot read aloud. Open the page in Chrome or Safari.');return}
+  const all=synth.getVoices();
+  const us=all.filter(v=>/en[-_]US/i.test(v.lang));
+  voices=(usOnlyOn&&us.length)?us:all.filter(v=>/^en/i.test(v.lang));
+  if(!voices.length)voices=us.length?us:all;
+  if(!voices.length){sel.innerHTML='<option>No voices yet</option>';return}
+  const cn=voice?voice.name:null;
+  sel.innerHTML=voices.map((v,i)=>'<option value="'+i+'">'+v.name+' — '+v.lang+'</option>').join('');
+  let k=voices.findIndex(v=>v.name===cn);
+  if(k<0){
+    k=voices.findIndex(v=>v.lang==='en-US'&&/Samantha|Google US|Aria|Jenny|Nicky|Allison/i.test(v.name));
+    if(k<0)k=voices.findIndex(v=>v.lang==='en-US');
+    if(k<0)k=0;
+  }
+  sel.value=k; voice=voices[k];
+}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices;[250,800,2000,4000].forEach(ms=>setTimeout(loadVoices,ms));}
+sel.onchange=()=>{voice=voices[+sel.value]||null;speakText('Hi! My name is Sam.')};
+function unlock(){if(unlocked||!synth)return;unlocked=true;
+  try{const w=new SpeechSynthesisUtterance(' ');w.volume=0;synth.speak(w)}catch(e){}}
+document.addEventListener('touchstart',unlock,{once:true});
+document.addEventListener('click',unlock,{once:true});
+rate.oninput=()=>document.getElementById('rateVal').textContent=(+rate.value).toFixed(2)+'×';
+function clearMark(){document.querySelectorAll('.item.speaking').forEach(e=>e.classList.remove('speaking'))}
+function stopAll(){playing=false;queue=[];if(synth){try{synth.cancel()}catch(e){}}clearMark()}
+function blocked(){setStatus('<b>No sound.</b> Check the volume and the silent switch. If it is still quiet, tap <b>&#8599; Open in browser</b> above and try again.')}
+function speakText(text,then){
+  if(!synth){setStatus('This browser cannot read aloud.');if(then)then();return}
+  unlock();
+  try{synth.cancel()}catch(e){}
+  if(synth.paused){try{synth.resume()}catch(e){}}
+  if(!voice)loadVoices();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang=(voice&&voice.lang)||'en-US';
+  u.rate=+rate.value*(kidOn?1.06:1);
+  u.pitch=kidOn?+pitch.value:1;
+  u.volume=1;
+  if(voice)u.voice=voice;
+  let started=false;
+  u.onstart=()=>{started=true;everSpoke=true;setStatus('Playing…')};
+  u.onend=()=>{if(everSpoke)setStatus('');if(then)setTimeout(then,400)};
+  u.onerror=e=>{if(!everSpoke)blocked();else setStatus('Sound stopped: '+((e&&e.error)||'error'));if(then)setTimeout(then,200)};
+  setTimeout(()=>{if(!started&&!everSpoke)blocked()},2200);
+  try{synth.speak(u)}catch(e){blocked()}
+}
+function say(el,then){
+  clearMark(); el.classList.add('speaking');
+  el.scrollIntoView({block:'center',behavior:'smooth'});
+  speakText(el.dataset.en.replace(/&amp;/g,'and'),()=>{el.classList.remove('speaking');if(then)then()});
+}
+function runQueue(){if(!playing||qi>=queue.length){playing=false;clearMark();return}say(queue[qi++],runQueue)}
+function play(els){stopAll();if(!els.length)return;queue=els;qi=0;playing=true;runQueue()}
+function visible(){return items.filter(i=>i.style.display!=='none')}
+
+listEl.addEventListener('click',e=>{
+  const sc=e.target.closest('[data-cat]');
+  if(sc){const g=listEl.querySelector('.group[data-g="'+sc.dataset.cat+'"]');
+    play([...g.querySelectorAll('.item')].filter(i=>i.style.display!=='none'));return}
+  const sp=e.target.closest('.icon.speak');
+  if(sp){stopAll();say(sp.closest('.item'));return}
+  const tk=e.target.closest('.icon.tick');
+  if(tk){const it=tk.closest('.item');
+    done[it.id]=!done[it.id]; if(!done[it.id])delete done[it.id];
+    it.classList.toggle('done',!!done[it.id]); save(); updateCount(); drawLevels(); return}
+});
+document.getElementById('playAll').onclick=()=>play(visible());
+document.getElementById('playView').onclick=()=>play(visible());
+document.getElementById('stopBtn').onclick=stopAll;
+const arBtn=document.getElementById('arBtn');
+arBtn.onclick=()=>{const off=document.body.classList.toggle('hide-ar');
+  arBtn.classList.toggle('on',!off);arBtn.innerHTML='&#127462; Arabic: '+(off?'off':'on')};
+document.getElementById('q').oninput=e=>{
+  const t=e.target.value.trim().toLowerCase();
+  items.forEach(i=>{i.style.display=(!t||i.textContent.toLowerCase().includes(t))?'':'none'});
+  listEl.querySelectorAll('.group').forEach(g=>{
+    const any=[...g.querySelectorAll('.item')].some(i=>i.style.display!=='none');
+    g.style.display=any?'':'none';
+    if(g.previousElementSibling)g.previousElementSibling.style.display=any?'':'none';
+  });
+};
+function pitchLabel(){const v=+pitch.value;
+  document.getElementById('pitchVal').textContent=!kidOn?'grown-up':v>=1.75?'little kid':v>=1.5?'kid':v>=1.25?'older kid':'teen'}
+pitch.oninput=()=>{if(!kidOn){kidOn=true;kidBtn.classList.add('on');kidBtn.innerHTML='\u{1F9D2} Kid voice: on'}pitchLabel()};
+pitch.onchange=()=>speakText('Hi! My name is Sam.');
+const kidBtn=document.getElementById('kidBtn');
+kidBtn.onclick=()=>{kidOn=!kidOn;kidBtn.classList.toggle('on',kidOn);
+  kidBtn.innerHTML='\u{1F9D2} Kid voice: '+(kidOn?'on':'off');pitchLabel();speakText('Hi! My name is Sam.')};
+const usBtn=document.getElementById('usOnly');
+usBtn.onclick=()=>{usOnlyOn=!usOnlyOn;usBtn.classList.toggle('on',usOnlyOn);
+  usBtn.innerHTML='\u{1F1FA}\u{1F1F8} US voices only: '+(usOnlyOn?'on':'off');voice=null;loadVoices()};
+document.getElementById('testBtn').onclick=()=>{setStatus('Testing…');speakText('Hi! My name is Sam. Can you hear me?')};
+pitchLabel();
+
+// ---- sound check ----
+const diagEl=document.getElementById('diag');
+function beep(){return new Promise(res=>{try{
+  const AC=window.AudioContext||window.webkitAudioContext; if(!AC)return res('no WebAudio');
+  const ctx=new AC();
+  const go=()=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=660;
+    g.gain.value=.25;o.connect(g);g.connect(ctx.destination);o.start();
+    setTimeout(()=>{o.stop();res(ctx.state==='running'?'OK (you should have heard a beep)':'blocked ('+ctx.state+')')},400)};
+  if(ctx.state==='suspended'){ctx.resume().then(go).catch(()=>res('blocked (suspended)'))}else{go()}
+}catch(e){res('error: '+e.message)}})}
+document.getElementById('diagBtn').onclick=async()=>{
+  diagEl.style.display='block';
+  const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+  const all=synth?synth.getVoices():[];
+  const us=all.filter(v=>/en[-_]US/i.test(v.lang));
+  const L=['1. Inside app viewer (iframe): '+(inFrame?'YES':'no'),
+           '2. Speech support: '+(synth?'yes':'NO'),
+           '3. Voices found: '+all.length+'  (US: '+us.length+')',
+           '4. Beep test: testing...'];
+  diagEl.textContent=L.join('\n');
+  const b=await beep(); L[3]='4. Beep test: '+b; L.push('5. Speech test: speaking...');
+  diagEl.textContent=L.join('\n');
+  let spoke=false;
+  if(synth){try{synth.cancel();const u=new SpeechSynthesisUtterance('Testing one two three.');
+    u.lang='en-US';if(voice)u.voice=voice;u.rate=.9;u.pitch=kidOn?+pitch.value:1;
+    u.onstart=()=>{spoke=true};synth.speak(u)}catch(e){}}
+  setTimeout(()=>{
+    L[4]='5. Speech test: '+(spoke?'OK (voice played)':'NO SOUND');
+    if(!spoke&&inFrame)L.push('→ Tap "Open in browser" above, then run Sound check again.');
+    else if(!spoke)L.push('→ Raise the volume and turn OFF the silent switch, then try again.');
+    diagEl.textContent=L.join('\n');
+  },2500);
+};
+try{document.getElementById('openOut').href=location.href}catch(e){}
+window.addEventListener('pagehide',stopAll);
+render();
+</script>
+</body>
+</html>
