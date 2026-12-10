@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Syllable Land · أرض المقاطع</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF6E5; --card:#ffffff; --ink:#2B2340; --muted:#7a7290;
+  --open:#1FA463; --openL:#DDF6E8; --closed:#5B4CDB; --closedL:#E7E3FF;
+  --accent:#FF7A2F; --accentL:#FFE6D6; --cut:#E8344E; --sun:#FFC93C;
+  --r:22px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Baloo Bhaijaan 2',system-ui,sans-serif}
+body{min-height:100vh;padding-bottom:96px}
+button{font-family:inherit;cursor:pointer;border:none}
+.en{direction:ltr;unicode-bidi:isolate;font-family:'Baloo Bhaijaan 2',system-ui,sans-serif}
+
+/* header */
+header{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,var(--bg) 80%,rgba(255,246,229,0));padding:14px 16px 10px;display:flex;align-items:center;justify-content:space-between;max-width:720px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:44px;height:44px;border-radius:14px;background:var(--accent);display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px;box-shadow:0 4px 0 #d85c16}
+.brand h1{font-size:20px;margin:0;line-height:1.1}
+.brand small{display:block;color:var(--muted);font-size:13px;font-weight:500}
+.stars{background:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:18px;box-shadow:0 3px 0 #f0dcb5;display:flex;gap:6px;align-items:center}
+
+main{max-width:720px;margin:0 auto;padding:4px 16px}
+section.view{display:none;animation:fade .25s ease}
+section.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.card{background:var(--card);border-radius:var(--r);padding:18px;margin-bottom:14px;box-shadow:0 4px 0 #f0dcb5}
+.card h2{margin:0 0 6px;font-size:21px;display:flex;align-items:center;gap:8px}
+.card p{margin:4px 0 10px;line-height:1.7;font-size:16px}
+.tag{display:inline-block;border-radius:999px;padding:2px 12px;font-weight:700;font-size:14px}
+.tag.open{background:var(--openL);color:var(--open)}
+.tag.closed{background:var(--closedL);color:var(--closed)}
+
+/* example chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px;direction:ltr;justify-content:flex-end}
+.chip{background:var(--accentL);color:var(--ink);border-radius:14px;padding:8px 14px;font-size:20px;font-weight:700;display:flex;align-items:center;gap:6px;transition:transform .1s}
+.chip:active{transform:scale(.95)}
+.chip .s{padding:0 2px;border-radius:6px}
+.chip .dot{color:var(--cut);font-weight:800}
+.s.open{color:var(--open)} .s.closed{color:var(--closed)}
+.s.lit{background:var(--sun);color:var(--ink)}
+
+.vowels{display:flex;gap:8px;direction:ltr;justify-content:center;margin:6px 0}
+.vowels span{width:48px;height:48px;border-radius:14px;background:#FFE08A;display:grid;place-items:center;font-size:26px;font-weight:800}
+.vowels span.y{background:#eee;color:var(--muted)}
+
+.pairs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;direction:ltr}
+.pair{border-radius:16px;padding:10px 6px;text-align:center;background:#faf7ff}
+.pair b{font-size:22px;display:block}
+.pair .o{color:var(--open)} .pair .c{color:var(--closed)}
+.pair small{color:var(--muted);font-size:12px}
+
+details.list summary{font-weight:800;font-size:18px;cursor:pointer;list-style:none}
+details.list summary::after{content:" ▾"}
+.wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;direction:ltr;margin-top:10px}
+.wl div{background:#faf7ff;border-radius:10px;padding:6px 10px;font-size:17px;font-weight:700}
+.wl h4{grid-column:1/-1;margin:10px 0 2px;direction:rtl;text-align:right;color:var(--accent)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+
+/* game common */
+.gtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.levels{display:flex;gap:6px;flex-wrap:wrap}
+.lv{background:#fff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;color:var(--muted);box-shadow:0 2px 0 #f0dcb5}
+.lv.on{background:var(--accent);color:#fff;box-shadow:0 2px 0 #d85c16}
+.prog{font-weight:700;color:var(--muted);font-size:14px}
+.bar{height:10px;background:#f3e6cc;border-radius:99px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),var(--accent));border-radius:99px;transition:width .4s}
+
+.stage{background:#fff;border-radius:28px;padding:20px 12px;box-shadow:0 5px 0 #f0dcb5;text-align:center;position:relative;overflow:hidden}
+.ask{font-size:17px;color:var(--muted);margin:0 0 12px;font-weight:700}
+.emoji{font-size:54px;line-height:1;margin-bottom:6px}
+.listen{background:var(--closedL);color:var(--closed);border-radius:999px;padding:8px 18px;font-weight:800;font-size:16px;margin:4px}
+
+/* tiles */
+.tiles{direction:ltr;display:flex;justify-content:center;align-items:stretch;margin:18px 0 8px;user-select:none}
+.tile{background:#FFF0C7;border-radius:12px;display:grid;place-items:center;font-weight:800;color:var(--ink);box-shadow:0 3px 0 #ecd28a;transition:background .2s,color .2s}
+.tile.v{background:#FFE08A}
+.tile.open{background:var(--openL);color:var(--open);box-shadow:0 3px 0 #a9e3c4}
+.tile.closed{background:var(--closedL);color:var(--closed);box-shadow:0 3px 0 #c4bcf5}
+.slot{position:relative;display:flex;align-items:center;justify-content:center}
+.slot::before{content:"";position:absolute;inset:-4px -14px;z-index:2}
+.slot .ln{width:4px;height:30%;border-radius:4px;background:#e2d3b3;transition:all .15s}
+.slot.cut .ln{height:115%;background:var(--cut);width:5px}
+.slot.cut::after{content:"✂";position:absolute;top:-26px;font-size:18px;color:var(--cut)}
+.slot.ok .ln{background:var(--ink);height:115%}
+.slot.ok::after{content:""}
+.hint{min-height:28px;font-weight:700;color:var(--accent);font-size:16px;margin:6px 0}
+.result{direction:ltr;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.sylcard{border-radius:16px;padding:8px 14px;min-width:64px}
+.sylcard b{font-size:26px;display:block}
+.sylcard small{font-size:13px;font-weight:700}
+.sylcard.open{background:var(--openL);color:var(--open)}
+.sylcard.closed{background:var(--closedL);color:var(--closed)}
+
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.btn{border-radius:18px;padding:12px 22px;font-size:18px;font-weight:800;color:#fff;background:var(--accent);box-shadow:0 4px 0 #d85c16;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #d85c16}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 4px 0 #e6d4b0}
+.btn.green{background:var(--open);box-shadow:0 4px 0 #157a49}
+
+/* count */
+.bigword{font-size:46px;font-weight:800;direction:ltr;margin:6px 0;letter-spacing:1px}
+.bigword .s{padding:0 2px;border-radius:8px;transition:background .2s}
+.clapbox{display:flex;align-items:center;justify-content:center;gap:14px;margin:10px 0}
+.clap{width:96px;height:96px;border-radius:50%;background:var(--sun);font-size:46px;box-shadow:0 5px 0 #d9a51c;transition:transform .08s}
+.clap:active,.clap.pop{transform:scale(.9)}
+.claps{font-size:30px;min-width:60px;direction:ltr}
+.nums{display:flex;gap:10px;justify-content:center;margin-top:10px;direction:ltr}
+.num{width:58px;height:58px;border-radius:18px;background:#fff;border:3px solid #f0dcb5;font-size:28px;font-weight:800;color:var(--ink)}
+.num.good{background:var(--open);border-color:var(--open);color:#fff}
+.num.bad{background:var(--cut);border-color:var(--cut);color:#fff}
+
+/* doors */
+.syl{font-size:64px;font-weight:800;direction:ltr;margin:4px 0;line-height:1.1}
+.from{direction:ltr;font-size:22px;font-weight:700;color:var(--muted)}
+.from .s.hl{background:var(--sun);color:var(--ink);border-radius:8px;padding:0 4px}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.door{border-radius:24px;padding:14px 8px;color:#fff;font-weight:800;font-size:19px;display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .08s}
+.door:active{transform:scale(.96)}
+.door.open{background:var(--open);box-shadow:0 5px 0 #157a49}
+.door.closed{background:var(--closed);box-shadow:0 5px 0 #3d30a8}
+.door small{font-weight:600;font-size:13px;opacity:.9}
+.door svg{width:58px;height:70px}
+.door.dim{opacity:.35}
+
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+
+.burst{position:absolute;pointer-events:none;font-size:26px;animation:fly 1s ease-out forwards}
+@keyframes fly{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--x),var(--y)) scale(1.2) rotate(40deg)}}
+
+/* nav */
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;box-shadow:0 -4px 18px rgba(80,50,0,.08);display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:10}
+nav button{background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;font-weight:700;color:var(--muted);padding:4px 8px;border-radius:14px;flex:1;max-width:120px}
+nav button span{font-size:24px;line-height:1}
+nav button.on{color:var(--accent);background:var(--accentL)}
+.note{font-size:13px;color:var(--muted);text-align:center;margin:8px 0 0}
+.reset{background:none;color:var(--muted);text-decoration:underline;font-size:13px;margin:10px auto;display:block}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo en">S</div>
+    <div><h1>أرض المقاطع</h1><small class="en">Syllable Land</small></div>
+  </div>
+  <div class="stars">⭐ <span id="starCount">0</span></div>
+</header>
+
+<main>
+<!-- ============ LEARN ============ -->
+<section class="view on" id="v-learn">
+  <div class="card">
+    <h2>👏 ما هو المقطع؟ <span class="en" style="color:var(--muted);font-size:16px">Syllable</span></h2>
+    <p>المقطع هو جزء من الكلمة نلفظه <b>بدفعة صوت واحدة</b>. صفّق مع كل جزء، أو ضع يدك تحت ذقنك: كل مرة ينزل فيها الذقن = مقطع واحد.</p>
+    <p style="margin-bottom:6px">اضغط على الكلمة لتسمعها وتصفّق معها:</p>
+    <div class="chips" id="introChips"></div>
+  </div>
+
+  <div class="card">
+    <h2>🔤 حروف العلّة <span class="en" style="color:var(--muted);font-size:16px">Vowels</span></h2>
+    <p>كل مقطع فيه <b>صوت علّة واحد</b> فقط. لذلك عدد أصوات العلّة = عدد المقاطع.</p>
+    <div class="vowels en"><span>a</span><span>e</span><span>i</span><span>o</span><span>u</span><span class="y">y</span></div>
+    <p class="note">حرف <span class="en">y</span> يعمل كحرف علّة في آخر الكلمة مثل <span class="en">ba·by</span></p>
+  </div>
+
+  <div class="card">
+    <h2><span class="tag closed">🔒 مقطع مغلق · Closed</span></h2>
+    <p>ينتهي <b>بحرف ساكن</b> <span class="en">(consonant)</span>. الحرف الساكن يُغلق الباب على حرف العلّة، فيكون صوته <b>قصيراً</b>.</p>
+    <div class="chips" id="closedChips"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="tag open">🚪 مقطع مفتوح · Open</span></h2>
+    <p>ينتهي <b>بحرف علّة</b>. الباب مفتوح، فيقول حرف العلّة <b>اسمه</b> ويكون صوته <b>طويلاً</b>.</p>
+    <div class="chips" id="openChips"></div>
+  </div>
+
+  <div class="card">
+    <h2>🔁 أغلق الباب!</h2>
+    <p>أضف حرفاً ساكناً في الآخر فيتحول المقطع من مفتوح إلى مغلق ويتغير الصوت. اضغط واسمع الفرق:</p>
+    <div class="pairs" id="pairs"></div>
+  </div>
+
+  <div class="card">
+    <h2>✂️ كيف نقطّع؟ <small style="color:var(--muted);font-size:14px">(للأهل والمعلم)</small></h2>
+    <p><b>١.</b> حدّد حروف العلّة في الكلمة.<br>
+    <b>٢.</b> حرفان ساكنان بين حرفي علّة ← نقطع بينهما: <span class="en"><b>rab | bit</b>، <b>nap | kin</b></span><br>
+    <b>٣.</b> حرف ساكن واحد بين حرفي علّة ← جرّب أولاً قبله (مقطع مفتوح): <span class="en"><b>ro | bot</b>، <b>mu | sic</b></span><br>
+    <b>٤.</b> إن لم يصح اللفظ، نقطع بعده (مقطع مغلق): <span class="en"><b>an | i | mal</b></span></p>
+  </div>
+
+  <div class="card">
+    <details class="list">
+      <summary>📋 قائمة الكلمات الـ٦٠ مقطّعة</summary>
+      <div class="legend"><span class="tag open">مفتوح</span><span class="tag closed">مغلق</span></div>
+      <div class="wl" id="wordList"></div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ COUNT ============ -->
+<section class="view" id="v-count">
+  <div class="gtop"><b style="font-size:19px">👏 صفّق وعُدّ</b><span class="prog" id="countProg"></span></div>
+  <div class="stage" id="countStage">
+    <p class="ask">اسمع الكلمة، صفّق مع كل مقطع، ثم اختر العدد</p>
+    <div class="emoji" id="countEmoji"></div>
+    <div class="bigword" id="countWord"></div>
+    <button class="listen" id="countListen">🔊 اسمع</button>
+    <div class="clapbox">
+      <div class="claps" id="clapsShow"></div>
+      <button class="clap" id="clapBtn" aria-label="clap">👏</button>
+    </div>
+    <p class="ask" style="margin:6px 0 0">كم مقطعاً؟</p>
+    <div class="nums" id="nums"></div>
+    <div class="hint" id="countHint"></div>
+    <div class="btns"><button class="btn" id="countNext" style="display:none">التالي ⬅</button></div>
+  </div>
+</section>
+
+<!-- ============ SPLIT ============ -->
+<section class="view" id="v-split">
+  <div class="gtop">
+    <div class="levels" id="levels"></div>
+    <span class="prog" id="splitProg"></span>
+  </div>
+  <div class="bar"><i id="splitBar" style="width:0"></i></div>
+  <div class="stage" id="splitStage">
+    <p class="ask">اضغط بين الحروف لتقطيع الكلمة إلى مقاطع ✂️</p>
+    <div class="emoji" id="splitEmoji"></div>
+    <button class="listen" id="splitListen">🔊 اسمع الكلمة</button>
+    <div class="tiles" id="tiles"></div>
+    <div class="hint" id="splitHint"></div>
+    <div class="result" id="splitResult"></div>
+    <div class="btns" id="splitBtns"></div>
+  </div>
+  <p class="note">🟡 الحروف الصفراء الغامقة هي حروف العلّة — كل مقطع يحتاج واحداً منها</p>
+</section>
+
+<!-- ============ DOORS ============ -->
+<section class="view" id="v-doors">
+  <div class="gtop"><b style="font-size:19px">🚪 مفتوح أم مغلق؟</b><span class="prog" id="doorProg"></span></div>
+  <div class="stage" id="doorStage">
+    <p class="ask">هل هذا المقطع مفتوح أم مغلق؟</p>
+    <div class="syl" id="doorSyl"></div>
+    <div class="from" id="doorFrom"></div>
+    <button class="listen" id="doorListen" style="margin-top:8px">🔊 اسم الكلمة</button>
+    <div class="doors">
+      <button class="door open" id="pickOpen">
+        <svg viewBox="0 0 60 72"><rect x="6" y="4" width="44" height="64" rx="4" fill="#0d6b3f"/><polygon points="6,4 30,12 30,74 6,68" fill="#fff" opacity=".95"/><circle cx="25" cy="42" r="2.6" fill="#1FA463"/></svg>
+        مفتوح · <span class="en">Open</span><small>ينتهي بحرف علّة</small>
+      </button>
+      <button class="door closed" id="pickClosed">
+        <svg viewBox="0 0 60 72"><rect x="8" y="4" width="44" height="64" rx="4" fill="#fff"/><rect x="13" y="10" width="34" height="22" rx="3" fill="#E7E3FF"/><rect x="13" y="38" width="34" height="24" rx="3" fill="#E7E3FF"/><circle cx="43" cy="36" r="3" fill="#5B4CDB"/></svg>
+        مغلق · <span class="en">Closed</span><small>ينتهي بحرف ساكن</small>
+      </button>
+    </div>
+    <div class="hint" id="doorHint"></div>
+    <div class="btns"><button class="btn" id="doorNext" style="display:none">التالي ⬅</button></div>
+  </div>
+</section>
+<button class="reset" id="resetBtn" style="display:none">مسح النجوم والبدء من جديد</button>
+</main>
+
+<nav>
+  <button data-v="learn" class="on"><span>📖</span>تعلّم</button>
+  <button data-v="count"><span>👏</span>صفّق</button>
+  <button data-v="split"><span>✂️</span>قطّع</button>
+  <button data-v="doors"><span>🚪</span>مفتوح/مغلق</button>
+</nav>
+
+<script>
+/* ---------- DATA: 60 words, only open & closed syllables ---------- */
+const RAW = {
+ 1:["rab-bit🐰","nap-kin🧻","mag-net🧲","sun-set🌅","bas-ket🧺","kit-ten🐱","muf-fin🧁","hot-dog🌭","cac-tus🌵","pic-nic🧺","den-tist🦷","in-sect🐞","lap-top💻","pup-pet🧸","tab-let📱","gob-lin👺","cob-web🕸️","hel-met⛑️","ten-nis🎾","zig-zag〰️"],
+ 2:["ro-bot🤖","ba-con🥓","mu-sic🎵","si-lent🤫","o-pen📖","hu-man🧍","mo-ment⏱️","pi-lot👨‍✈️","fro-zen🧊","la-dy👩","ba-by👶","ti-ny🐜","ze-ro0️⃣","me-nu📋","so-fa🛋️","ta-co🌮"],
+ 3:["to-ma-to🍅","ba-na-na🍌","po-ta-to🥔","un-hap-py😞","lol-li-pop🍭","dom-i-no🁡","vol-ca-no🌋","an-i-mal🐾","fan-tas-tic🤩","um-brel-la☂️","hos-pi-tal🏥","a-cro-bat🤸","pa-ja-mas🩳","oc-to-pus🐙","cin-na-mon🍂","pen-ta-gon⬠","mag-net-ic🧲","bad-min-ton🏸"],
+ 4:["mac-a-ro-ni🍝","a-vo-ca-do🥑","Mis-sis-sip-pi🏞️","ac-ro-bat-ic🤸","hu-mid-i-ty💧","hip-po-pot-a-mus🦛"]
+};
+const LVNAMES={1:"مقطعان مغلقان",2:"مفتوح + مغلق",3:"٣ مقاطع",4:"٤ و ٥ مقاطع"};
+const WORDS=[];
+for(const lv in RAW){RAW[lv].forEach(r=>{
+  const m=r.match(/^([A-Za-z-]+)(.*)$/);
+  const syl=m[1].split('-');
+  WORDS.push({id:m[1].toLowerCase(),syl,word:syl.join(''),emo:m[2],lv:+lv});
+});}
+const VOW=/[aeiou]/i;
+const typeOf=s=>/[aeiouy]$/i.test(s)?'open':'closed';
+const isV=(w,i)=>{const c=w[i].toLowerCase(); if('aeiou'.includes(c))return true; if(c==='y'&&i===w.length-1)return true; return false;};
+
+/* ---------- storage (best-effort) ---------- */
+let S={stars:0,solved:{}};
+try{const t=localStorage.getItem('syl-land');if(t)S=JSON.parse(t);}catch(e){}
+function save(){try{localStorage.setItem('syl-land',JSON.stringify(S));}catch(e){} $('#starCount').textContent=S.stars; $('#resetBtn').style.display=S.stars?'block':'none';}
+const $=q=>document.querySelector(q);
+
+/* ---------- sound ---------- */
+let AC=null;
+function tone(f,d,t=0,type='sine',v=.18){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t+d);o.connect(g).connect(AC.destination);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+d);}catch(e){}}
+const yay=()=>{tone(523,.15);tone(659,.15,.12);tone(784,.3,.24);};
+const oops=()=>{tone(220,.25,0,'triangle',.15);tone(180,.3,.15,'triangle',.12);};
+const clapSnd=()=>tone(900,.06,0,'square',.08);
+function say(t,rate=.75){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=rate;speechSynthesis.speak(u);}catch(e){}}
+
+function burst(el){const r=el.getBoundingClientRect();for(let i=0;i<14;i++){const b=document.createElement('div');b.className='burst';b.textContent=['⭐','🎉','✨','💛'][i%4];b.style.left=(r.width/2-12)+'px';b.style.top=(r.height/2-12)+'px';const a=Math.random()*Math.PI*2,d=90+Math.random()*90;b.style.setProperty('--x',Math.cos(a)*d+'px');b.style.setProperty('--y',Math.sin(a)*d+'px');el.appendChild(b);setTimeout(()=>b.remove(),1000);}}
+function shake(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');}
+function star(key){if(key&&S.solved[key])return;if(key)S.solved[key]=1;S.stars++;save();}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+const sylHTML=(syl,colored=true)=>syl.map((s,i)=>`<span class="s ${colored?typeOf(s):''}" data-i="${i}">${s}</span>`).join('<span class="dot">·</span>');
+
+/* clap animation along syllables */
+function playClap(container,syl,word){
+  say(word,.55);
+  const spans=container.querySelectorAll('.s');
+  syl.forEach((_,i)=>setTimeout(()=>{spans.forEach(s=>s.classList.remove('lit'));spans[i]&&spans[i].classList.add('lit');clapSnd();},i*520));
+  setTimeout(()=>spans.forEach(s=>s.classList.remove('lit')),syl.length*520+300);
+}
+
+/* ---------- LEARN ---------- */
+function chip(syl,word,colored=true){const b=document.createElement('button');b.className='chip';b.innerHTML=sylHTML(syl,colored)+` <span style="font-size:15px;color:var(--muted)">${'👏'.repeat(syl.length)}</span>`;b.onclick=()=>playClap(b,syl,word);return b;}
+[['cat'],['rab','bit'],['ba','na','na'],['hip','po','pot','a','mus']].forEach(s=>$('#introChips').appendChild(chip(s,s.join(''),false)));
+[['cat'],['sit'],['hot'],['bus'],['rab','bit'],['nap','kin']].forEach(s=>$('#closedChips').appendChild(chip(s,s.join(''))));
+[['go'],['me'],['hi'],['ba','by'],['ro','bot'],['mu','sic']].forEach(s=>$('#openChips').appendChild(chip(s,s.join(''))));
+[['go','got'],['me','met'],['hi','hit'],['no','not'],['be','bet'],['so','sob']].forEach(([o,c])=>{const d=document.createElement('button');d.className='pair';d.innerHTML=`<b><span class="o">${o}</span> → <span class="c">${c}</span></b><small>🚪 → 🔒</small>`;d.onclick=()=>{say(o,.6);setTimeout(()=>say(c,.6),900)};$('#pairs').appendChild(d);});
+(function(){const wl=$('#wordList');for(const lv in RAW){wl.insertAdjacentHTML('beforeend',`<h4>المستوى ${lv}: ${LVNAMES[lv]}</h4>`);WORDS.filter(w=>w.lv==lv).forEach(w=>{const d=document.createElement('div');d.innerHTML=w.emo+' '+sylHTML(w.syl);d.onclick=()=>playClap(d,w.syl,w.word);wl.appendChild(d);});}})();
+
+/* ---------- COUNT ---------- */
+let cQ=[],cI=0,cur=null,claps=0,cDone=false;
+function newCount(){if(cI>=cQ.length){cQ=shuffle(WORDS);cI=0;}cur=cQ[cI++];claps=0;cDone=false;
+  $('#countEmoji').textContent=cur.emo;$('#countWord').innerHTML=cur.syl.map((s,i)=>`<span class="s" data-i="${i}">${s}</span>`).join('');
+  $('#clapsShow').textContent='';$('#countHint').textContent='';$('#countNext').style.display='none';
+  const n=$('#nums');n.innerHTML='';[1,2,3,4,5].forEach(k=>{const b=document.createElement('button');b.className='num';b.textContent=k;b.onclick=()=>pickCount(k,b);n.appendChild(b);});
+  $('#countProg').textContent='⭐ '+Object.keys(S.solved).filter(k=>k.startsWith('c:')).length+' / '+WORDS.length;
+}
+function pickCount(k,b){if(cDone)return;const n=cur.syl.length;
+  if(k===n){cDone=true;b.classList.add('good');yay();burst($('#countStage'));star('c:'+cur.id);
+    $('#countWord').innerHTML=sylHTML(cur.syl);$('#countHint').textContent='أحسنت! '+n+' مقاطع 🎉';
+    playClap($('#countWord'),cur.syl,cur.word);$('#countNext').style.display='';$('#countProg').textContent='⭐ '+Object.keys(S.solved).filter(k=>k.startsWith('c:')).length+' / '+WORDS.length;}
+  else{b.classList.add('bad');oops();shake($('#countStage'));$('#countHint').textContent='حاول مرة أخرى… صفّق ببطء 👏';}
+}
+$('#countListen').onclick=()=>say(cur.word,.55);
+$('#clapBtn').onclick=()=>{claps++;clapSnd();$('#clapsShow').textContent='👏'.repeat(Math.min(claps,6));const c=$('#clapBtn');c.classList.add('pop');setTimeout(()=>c.classList.remove('pop'),100);};
+$('#clapsShow').onclick=()=>{claps=0;$('#clapsShow').textContent='';};
+$('#countNext').onclick=newCount;
+
+/* ---------- SPLIT ---------- */
+let lvl=1,sQ=[],sI=0,sw=null,cuts=new Set(),tries=0,sDone=false;
+function buildLevels(){const L=$('#levels');L.innerHTML='';[1,2,3,4].forEach(k=>{const b=document.createElement('button');b.className='lv'+(k===lvl?' on':'');b.textContent=['١','٢','٣','٤'][k-1]+' · '+LVNAMES[k];b.onclick=()=>{lvl=k;buildLevels();startLevel();};L.appendChild(b);});}
+function startLevel(){const ws=WORDS.filter(w=>w.lv===lvl);const unsolved=ws.filter(w=>!S.solved['s:'+w.id]);sQ=shuffle(unsolved.length?unsolved:ws);sI=0;newSplit();}
+function splitProg(){const ws=WORDS.filter(w=>w.lv===lvl);const d=ws.filter(w=>S.solved['s:'+w.id]).length;$('#splitProg').textContent=d+' / '+ws.length;$('#splitBar').style.width=(d/ws.length*100)+'%';}
+function newSplit(){if(sI>=sQ.length){sQ=shuffle(WORDS.filter(w=>w.lv===lvl));sI=0;}sw=sQ[sI++];cuts=new Set();tries=0;sDone=false;
+  $('#splitEmoji').textContent=sw.emo;$('#splitHint').textContent='';$('#splitResult').innerHTML='';
+  $('#splitBtns').innerHTML='<button class="btn green" id="chk">تحقّق ✔</button><button class="btn ghost" id="clr">امسح</button>';
+  $('#chk').onclick=checkSplit;$('#clr').onclick=()=>{cuts.clear();drawTiles();};
+  drawTiles();splitProg();
+}
+function answerCuts(){const a=new Set();let p=0;sw.syl.slice(0,-1).forEach(s=>{p+=s.length;a.add(p-1);});return a;}
+function drawTiles(show){
+  const T=$('#tiles');T.innerHTML='';const w=sw.word,n=w.length;
+  const avail=Math.min(T.clientWidth||340,640)-8, gap=12;
+  const sz=Math.max(18,Math.min(54,Math.floor((avail-(n-1)*gap)/n)));
+  let si=0,pos=0;const ends=answerCuts();
+  for(let i=0;i<n;i++){
+    const t=document.createElement('div');t.className='tile'+(isV(w,i)?' v':'');
+    if(show){t.className='tile '+typeOf(sw.syl[si]);}
+    t.style.cssText=`width:${sz}px;height:${Math.round(sz*1.25)}px;font-size:${Math.round(sz*.62)}px`;t.textContent=w[i];T.appendChild(t);
+    if(show){pos++;if(pos===sw.syl[si].length){si++;pos=0;}}
+    if(i<n-1){const s=document.createElement('div');s.className='slot'+(cuts.has(i)?' cut':'')+(show&&ends.has(i)?' ok':'');s.style.width=gap+'px';s.innerHTML='<div class="ln"></div>';
+      if(!show)s.onclick=()=>{if(sDone)return;cuts.has(i)?cuts.delete(i):cuts.add(i);tone(cuts.has(i)?700:400,.05,0,'square',.06);drawTiles();};
+      T.appendChild(s);}
+  }
+}
+function checkSplit(){if(sDone)return;const a=answerCuts();const ok=a.size===cuts.size&&[...a].every(x=>cuts.has(x));
+  if(ok){finishSplit(true);}
+  else{tries++;oops();shake($('#splitStage'));
+    if(cuts.size===0)$('#splitHint').textContent='اضغط بين الحروف لتضع المقص ✂️';
+    else if(tries===1)$('#splitHint').textContent='قريب! هذه الكلمة فيها '+sw.syl.length+' مقاطع — صفّق معها 👏';
+    else{$('#splitHint').textContent='تذكّر: كل مقطع فيه حرف علّة أصفر واحد 🟡';if(!$('#show'))$('#splitBtns').insertAdjacentHTML('beforeend','<button class="btn ghost" id="show">أرني الحل 👀</button>');$('#show').onclick=()=>finishSplit(false);}
+  }}
+function finishSplit(won){sDone=true;cuts=answerCuts();drawTiles(true);
+  if(won){yay();burst($('#splitStage'));star('s:'+sw.id);$('#splitHint').textContent=['ممتاز! 🌟','رائع! 🎉','بطل! 🏆','أحسنت! 👏'][Math.random()*4|0];}
+  else $('#splitHint').textContent='هكذا نقطّعها 👇 جرّبها مرة ثانية لاحقاً';
+  $('#splitResult').innerHTML=sw.syl.map(s=>`<div class="sylcard ${typeOf(s)}"><b>${s}</b><small>${typeOf(s)==='open'?'🚪 مفتوح':'🔒 مغلق'}</small></div>`).join('');
+  playClap($('#splitResult'),sw.syl,sw.word);
+  $('#splitBtns').innerHTML='<button class="btn" id="nxt">التالي ⬅</button><button class="btn ghost" id="again">🔊 مرة أخرى</button>';
+  $('#nxt').onclick=newSplit;$('#again').onclick=()=>playClap($('#splitResult'),sw.syl,sw.word);
+  splitProg();
+}
+$('#splitListen').onclick=()=>say(sw.word,.55);
+window.addEventListener('resize',()=>{if(sw)drawTiles(sDone);});
+
+/* ---------- DOORS ---------- */
+let dItem=null,dDone=false,dStreak=0;
+function newDoor(){const w=WORDS[Math.random()*WORDS.length|0];const i=Math.random()*w.syl.length|0;dItem={w,i,s:w.syl[i],t:typeOf(w.syl[i])};dDone=false;
+  $('#doorSyl').textContent=dItem.s;$('#doorFrom').innerHTML='من كلمة: <span class="en">'+w.syl.map((s,k)=>`<span class="s ${k===i?'hl':''}">${s}</span>`).join('·')+'</span> '+w.emo;
+  $('#doorSyl').style.color='';$('#doorHint').textContent='';$('#doorNext').style.display='none';
+  ['#pickOpen','#pickClosed'].forEach(q=>$(q).classList.remove('dim'));
+  $('#doorProg').textContent='🔥 '+dStreak;
+}
+function pickDoor(t){if(dDone)return;const last=dItem.s.slice(-1);
+  if(t===dItem.t){dDone=true;dStreak++;yay();burst($('#doorStage'));star();
+    $('#doorSyl').style.color=t==='open'?'var(--open)':'var(--closed)';
+    $('#doorHint').textContent=t==='open'?`صح! ينتهي بحرف العلّة "${last}" فالباب مفتوح 🚪`:`صح! الحرف الساكن "${last}" أغلق الباب 🔒`;
+    $(t==='open'?'#pickClosed':'#pickOpen').classList.add('dim');$('#doorNext').style.display='';say(dItem.w.word,.6);}
+  else{dStreak=0;oops();shake($('#doorStage'));$('#doorHint').textContent=`انظر إلى آخر حرف: "${last}" — هل هو حرف علّة أم ساكن؟`;}
+  $('#doorProg').textContent='🔥 '+dStreak;
+}
+$('#pickOpen').onclick=()=>pickDoor('open');$('#pickClosed').onclick=()=>pickDoor('closed');
+$('#doorNext').onclick=newDoor;$('#doorListen').onclick=()=>say(dItem.w.word,.6);
+
+/* ---------- NAV ---------- */
+let inited={};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));
+  const v=b.dataset.v;
+  if(!inited[v]){inited[v]=1;if(v==='count'){cQ=shuffle(WORDS);newCount();}if(v==='split'){buildLevels();startLevel();}if(v==='doors')newDoor();}
+  else if(v==='split')drawTiles(sDone);
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+$('#resetBtn').onclick=()=>{S={stars:0,solved:{}};save();inited={};document.querySelector('nav button.on').click();};
+save();
+</script>
+</body>
+</html>
